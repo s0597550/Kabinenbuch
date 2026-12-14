@@ -20,7 +20,8 @@ class CommunityTest {
 
     /** Legt beim Besitzer eine öffentliche Übung an und liefert ihre ID. */
     private static long publicExercise(String owner, String title) {
-        long id = ExerciseResourceTest.createExercise(owner, FolderResourceTest.createFolder(owner, "Öffentlich"), title);
+        String folderName = "Öffentlich " + UUID.randomUUID().toString().substring(0, 6);
+        long id = ExerciseResourceTest.createExercise(owner, FolderResourceTest.createFolder(owner, folderName), title);
         as(owner).body(Map.of("visibility", "PUBLIC")).when().patch("/api/exercises/" + id + "/visibility")
                 .then().statusCode(200);
         return id;

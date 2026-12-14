@@ -56,6 +56,12 @@ const router = createRouter({
       component: () => import('../views/ExerciseFormView.vue'),
       meta: { requiresAuth: true },
     },
+    {
+      path: '/planb',
+      name: 'planb',
+      component: () => import('../views/PlanBView.vue'),
+      meta: { requiresAuth: true },
+    },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })

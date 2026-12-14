@@ -24,6 +24,10 @@ async function logout() {
 
     <nav class="nav">
       <template v-if="auth.isLoggedIn">
+        <RouterLink to="/planb" class="nav-link nav-planb" data-test="nav-planb">
+          <i class="pi pi-bolt" aria-hidden="true" />
+          <span class="label">Plan B</span>
+        </RouterLink>
         <RouterLink to="/ordner" class="nav-link">
           <i class="pi pi-folder" aria-hidden="true" />
           <span class="label">Meine Ordner</span>
@@ -103,6 +107,9 @@ async function logout() {
 .nav-link.router-link-active {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+.nav-planb i {
+  color: #fcd34d;
 }
 .nav-cta {
   background: #fff;

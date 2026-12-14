@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import Button from 'primevue/button'
 import Message from 'primevue/message'
@@ -9,6 +9,9 @@ import { useToast } from 'primevue/usetoast'
 import ExerciseFacts from '../components/ExerciseFacts.vue'
 import MediaLinks from '../components/MediaLinks.vue'
 import VisibilitySwitch from '../components/VisibilitySwitch.vue'
+import RatingButtons from '../components/RatingButtons.vue'
+import CopyDialog from '../components/CopyDialog.vue'
+import { useAuthStore } from '../stores/auth'
 import { deleteExercise, getExercise, setExerciseVisibility, type Exercise, type Visibility } from '../api/library'
 import { errorMessage } from '../api/errors'
 import { FIELD_SIZE_LABELS, MATERIAL_LABELS, playersLabel } from '../utils/labels'
@@ -18,19 +21,28 @@ const router = useRouter()
 const confirm = useConfirm()
 const toast = useToast()
 
+const auth = useAuthStore()
+const copyVisible = ref(false)
+
 const exercise = ref<Exercise | null>(null)
 const loading = ref(true)
 const error = ref('')
 
-onMounted(async () => {
+async function load() {
+  loading.value = true
+  error.value = ''
   try {
     exercise.value = await getExercise(Number(route.params.id))
   } catch (e) {
+    exercise.value = null
     error.value = errorMessage(e, 'Übung konnte nicht geladen werden.')
   } finally {
     loading.value = false
   }
-})
+}
+
+// Neu laden, wenn sich die ID in der Adresse ändert (z. B. nach dem Übernehmen)
+watch(() => route.params.id, load, { immediate: true })
 
 async function changeVisibility(next: Visibility) {
   if (!exercise.value) return
@@ -92,6 +104,12 @@ function askDelete() {
           <h1>{{ exercise.title }}</h1>
           <ExerciseFacts v-bind="exercise" />
           <p v-if="!exercise.own" class="owner">von {{ exercise.ownerName }}</p>
+          <p v-if="exercise.basedOnId" class="based-on">
+            <i class="pi pi-copy" aria-hidden="true" />
+            Basiert auf
+            <RouterLink :to="`/uebungen/${exercise.basedOnId}`">„{{ exercise.basedOnTitle }}“</RouterLink>
+            von {{ exercise.basedOnOwnerName }}
+          </p>
         </div>
         <div v-if="exercise.own" class="header-actions">
           <VisibilitySwitch :visibility="exercise.visibility" label="Übung veröffentlichen" :change="changeVisibility" />
@@ -99,6 +117,37 @@ function askDelete() {
           <Button icon="pi pi-trash" severity="danger" variant="outlined" aria-label="Übung löschen" @click="askDelete" />
         </div>
       </header>
+
+      <div v-if="!exercise.own" class="community" data-test="community">
+        <template v-if="auth.isLoggedIn">
+          <RatingButtons
+            :key="exercise.id"
+            :exercise-id="exercise.id"
+            :like-count="exercise.likeCount"
+            :dislike-count="exercise.dislikeCount"
+            :my-rating="exercise.myRating"
+          />
+          <Button label="In meinen Ordner übernehmen" icon="pi pi-copy" data-test="copy" @click="copyVisible = true" />
+        </template>
+        <template v-else>
+          <span class="stats"><i class="pi pi-thumbs-up" aria-hidden="true" /> {{ exercise.likeCount }}</span>
+          <Button
+            as="router-link"
+            :to="{ path: '/anmelden', query: { redirect: route.fullPath } }"
+            label="Anmelden zum Bewerten und Übernehmen"
+            icon="pi pi-sign-in"
+            variant="outlined"
+          />
+        </template>
+        <span v-if="exercise.copyCount" class="stats">{{ exercise.copyCount }}× übernommen</span>
+      </div>
+      <p v-else-if="exercise.visibility === 'PUBLIC' || exercise.likeCount || exercise.copyCount" class="stats own-stats">
+        <i class="pi pi-thumbs-up" aria-hidden="true" /> {{ exercise.likeCount }}
+        · <i class="pi pi-thumbs-down" aria-hidden="true" /> {{ exercise.dislikeCount }}
+        · {{ exercise.copyCount }}× übernommen
+      </p>
+
+      <CopyDialog v-if="!exercise.own && auth.isLoggedIn" v-model:visible="copyVisible" :exercise-id="exercise.id" :title="exercise.title" />
 
       <div class="content-grid">
         <div class="main">
@@ -171,6 +220,29 @@ h1 {
 .owner {
   margin: 0.4rem 0 0;
   color: var(--p-text-muted-color);
+}
+.based-on {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--p-text-muted-color);
+}
+.community {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: -0.25rem 0 1.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--p-surface-0);
+  border: 1px solid var(--p-surface-200);
+  border-radius: 12px;
+}
+.stats {
+  color: var(--p-text-muted-color);
+  font-size: 0.9rem;
+}
+.own-stats {
+  margin: -0.5rem 0 1rem;
 }
 .header-actions {
   display: flex;

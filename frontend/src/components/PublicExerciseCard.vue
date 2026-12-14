@@ -16,6 +16,7 @@ defineProps<{ exercise: PublicExercise }>()
     <ExerciseFacts v-bind="exercise" />
     <div class="foot">
       <span><i class="pi pi-user" aria-hidden="true" /> {{ exercise.ownerName }}</span>
+      <span class="likes" :title="`${exercise.likeCount} Daumen hoch`"><i class="pi pi-thumbs-up" aria-hidden="true" /> {{ exercise.likeCount }}</span>
       <span v-if="exercise.variantCount" class="variants">
         +{{ exercise.variantCount }} {{ exercise.variantCount === 1 ? 'Variante' : 'Varianten' }}
       </span>
@@ -60,6 +61,10 @@ h3 {
   font-size: 0.85rem;
   color: var(--p-text-muted-color);
   margin-top: auto;
+}
+.likes {
+  margin-left: auto;
+  margin-right: 0.75rem;
 }
 .variants {
   color: var(--p-primary-700);

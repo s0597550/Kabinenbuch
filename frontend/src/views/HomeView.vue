@@ -18,8 +18,12 @@ const auth = useAuthStore()
 const topicOptions = toOptions(TOPIC_LABELS)
 const ageOptions = toOptions(AGE_GROUP_LABELS)
 const fieldOptions = toOptions(FIELD_SIZE_LABELS)
+const sortOptions = [
+  { label: 'Neueste zuerst', value: 'neu' },
+  { label: 'Beliebteste zuerst', value: 'beliebt' },
+]
 
-const filters = reactive<DiscoverFilters>({ q: '', topic: null, age: null, players: null, field: null })
+const filters = reactive<DiscoverFilters>({ q: '', topic: null, age: null, players: null, field: null, sort: 'neu' })
 const items = ref<PublicExercise[]>([])
 const total = ref(0)
 const page = ref(0)
@@ -54,7 +58,7 @@ function loadMore() {
 }
 
 function resetFilters() {
-  Object.assign(filters, { q: '', topic: null, age: null, players: null, field: null })
+  Object.assign(filters, { q: '', topic: null, age: null, players: null, field: null, sort: 'neu' })
 }
 
 const hasFilters = () => Boolean(filters.q || filters.topic || filters.age || filters.players || filters.field)
@@ -75,7 +79,10 @@ onMounted(() => search(true))
     <p>Entdecke Übungen anderer Trainerinnen und Trainer – oder sammle deine eigenen im Kabinenbuch.</p>
     <div class="hero-actions">
       <Button v-if="!auth.isLoggedIn" as="router-link" to="/registrieren" label="Kostenlos registrieren" icon="pi pi-user-plus" />
-      <Button v-else as="router-link" to="/ordner" label="Zu meinen Ordnern" icon="pi pi-folder" />
+      <template v-else>
+        <Button as="router-link" to="/planb" label="Plan B finden" icon="pi pi-bolt" class="planb-cta" />
+        <Button as="router-link" to="/ordner" label="Meine Ordner" icon="pi pi-folder" variant="outlined" />
+      </template>
     </div>
   </section>
 
@@ -91,6 +98,7 @@ onMounted(() => search(true))
       <InputNumber v-model="filters.players" :min="1" :max="40" placeholder="Spieler" suffix=" Spieler" aria-label="Spielerzahl" />
       <Select v-model="filters.field" :options="fieldOptions" option-label="label" option-value="value" placeholder="Platz" show-clear aria-label="Verfügbarer Platz" />
       <Select v-model="filters.age" :options="ageOptions" option-label="label" option-value="value" placeholder="Altersklasse" show-clear aria-label="Altersklasse" />
+      <Select v-model="filters.sort" :options="sortOptions" option-label="label" option-value="value" aria-label="Sortierung" />
       <Button v-if="hasFilters()" label="Zurücksetzen" icon="pi pi-filter-slash" variant="text" severity="secondary" @click="resetFilters" />
     </div>
 
@@ -145,6 +153,11 @@ onMounted(() => search(true))
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
+}
+.planb-cta {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #1c1917;
 }
 .discover h2 {
   font-size: 1.3rem;

@@ -67,7 +67,14 @@ export interface Exercise extends Omit<ExerciseInput, 'mediaLinks'> {
   visibility: Visibility
   ownerName: string
   own: boolean
+  likeCount: number
+  dislikeCount: number
+  copyCount: number
+  /** eigene Bewertung: 1, -1 oder null */
+  myRating: 1 | -1 | null
   basedOnId: number | null
+  basedOnTitle: string | null
+  basedOnOwnerName: string | null
   createdAt: string
   updatedAt: string
 }
@@ -136,4 +143,25 @@ export async function setExerciseVisibility(id: number, visibility: Visibility):
 
 export async function deleteExercise(id: number): Promise<void> {
   await api.delete(`/exercises/${id}`)
+}
+
+// ---------- Community ----------
+
+export interface RatingSummary {
+  likeCount: number
+  dislikeCount: number
+  myRating: 1 | -1 | null
+}
+
+export async function rateExercise(id: number, value: 1 | -1): Promise<RatingSummary> {
+  return (await api.put<RatingSummary>(`/exercises/${id}/rating`, { value })).data
+}
+
+export async function removeRating(id: number): Promise<RatingSummary> {
+  return (await api.delete<RatingSummary>(`/exercises/${id}/rating`)).data
+}
+
+/** Übernimmt eine öffentliche Übung als private Kopie in einen eigenen Ordner. */
+export async function copyExercise(id: number, folderId: number): Promise<Exercise> {
+  return (await api.post<Exercise>(`/exercises/${id}/copy`, { folderId })).data
 }
