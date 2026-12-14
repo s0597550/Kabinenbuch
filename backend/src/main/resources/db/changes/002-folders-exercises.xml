@@ -74,10 +74,7 @@
             <!-- Spielfeldskizze aus dem Übungsersteller (Schritt 10) -->
             <column name="diagram_json" type="TEXT"/>
             <!-- Verweis auf das Original, wenn die Übung übernommen wurde (Schritt 9) -->
-            <column name="based_on_id" type="BIGINT">
-                <constraints foreignKeyName="fk_exercise_based_on"
-                             referencedTableName="exercise" referencedColumnNames="id" deleteSetNull="true"/>
-            </column>
+            <column name="based_on_id" type="BIGINT"/>
             <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
                 <constraints nullable="false"/>
             </column>
@@ -91,6 +88,11 @@
         <createIndex tableName="exercise" indexName="ix_exercise_owner">
             <column name="owner_id"/>
         </createIndex>
+        <!-- Wird das Original gelöscht, bleibt die Kopie erhalten (Verweis wird NULL) -->
+        <addForeignKeyConstraint constraintName="fk_exercise_based_on"
+                                 baseTableName="exercise" baseColumnNames="based_on_id"
+                                 referencedTableName="exercise" referencedColumnNames="id"
+                                 onDelete="SET NULL"/>
     </changeSet>
 
     <!-- Benötigtes Material einer Übung -->
