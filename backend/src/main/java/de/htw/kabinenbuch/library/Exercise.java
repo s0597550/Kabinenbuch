@@ -1,5 +1,6 @@
 package de.htw.kabinenbuch.library;
 
+import de.htw.kabinenbuch.media.MediaLink;
 import de.htw.kabinenbuch.user.AppUser;
 import de.htw.kabinenbuch.visibility.Visibility;
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
@@ -90,6 +91,11 @@ public class Exercise extends PanacheEntityBase {
     @CollectionTable(name = "exercise_variant", joinColumns = @JoinColumn(name = "exercise_id"))
     @OrderColumn(name = "position")
     public List<Variant> variants = new ArrayList<>();
+
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(name = "exercise_media_link", joinColumns = @JoinColumn(name = "exercise_id"))
+    @OrderColumn(name = "position")
+    public List<MediaLink> mediaLinks = new ArrayList<>();
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

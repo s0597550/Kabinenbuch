@@ -17,10 +17,10 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.notNullValue;
 
 @QuarkusTest
-class ExerciseResourceTest {
+public class ExerciseResourceTest {
 
     /** Gültige Beispiel-Übung: Passdreieck für 10–14 Spieler mit einer Variante für 8–9. */
-    static Map<String, Object> exerciseBody(long folderId, String title) {
+    public static Map<String, Object> exerciseBody(long folderId, String title) {
         Map<String, Object> body = new HashMap<>();
         body.put("folderId", folderId);
         body.put("title", title);
@@ -40,7 +40,7 @@ class ExerciseResourceTest {
         return body;
     }
 
-    static long createExercise(String cookie, long folderId, String title) {
+    public static long createExercise(String cookie, long folderId, String title) {
         return as(cookie)
                 .body(exerciseBody(folderId, title))
                 .when().post("/api/exercises")

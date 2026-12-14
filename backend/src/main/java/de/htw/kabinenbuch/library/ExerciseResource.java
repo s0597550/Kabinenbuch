@@ -1,6 +1,7 @@
 package de.htw.kabinenbuch.library;
 
 import de.htw.kabinenbuch.user.CurrentUser;
+import de.htw.kabinenbuch.visibility.VisibilityRequest;
 import io.quarkus.security.Authenticated;
 import jakarta.annotation.security.PermitAll;
 import jakarta.inject.Inject;
@@ -9,6 +10,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.PATCH;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
@@ -67,6 +69,14 @@ public class ExerciseResource {
     @Operation(summary = "Übung ändern (auch in einen anderen eigenen Ordner verschieben)")
     public ExerciseDto update(@PathParam("id") long id, @Valid @NotNull ExerciseRequest request) {
         return exerciseService.update(currentUser.get(), id, request);
+    }
+
+    @PATCH
+    @Path("/{id}/visibility")
+    @Authenticated
+    @Operation(summary = "Übung veröffentlichen oder privat machen")
+    public ExerciseDto setVisibility(@PathParam("id") long id, @Valid @NotNull VisibilityRequest request) {
+        return exerciseService.setVisibility(currentUser.get(), id, request.visibility());
     }
 
     @DELETE

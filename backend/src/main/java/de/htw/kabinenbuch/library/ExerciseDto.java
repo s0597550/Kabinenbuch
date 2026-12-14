@@ -1,5 +1,6 @@
 package de.htw.kabinenbuch.library;
 
+import de.htw.kabinenbuch.media.MediaLinkDto;
 import de.htw.kabinenbuch.user.AppUser;
 import de.htw.kabinenbuch.visibility.Visibility;
 
@@ -27,6 +28,7 @@ public record ExerciseDto(
         Visibility visibility,
         List<MaterialDto> materials,
         List<VariantDto> variants,
+        List<MediaLinkDto> mediaLinks,
         String ownerName,
         boolean own,
         Long basedOnId,
@@ -51,6 +53,7 @@ public record ExerciseDto(
                 e.visibility,
                 e.materials.stream().map(MaterialDto::from).toList(),
                 e.variants.stream().map(VariantDto::from).toList(),
+                e.mediaLinks.stream().map(MediaLinkDto::from).toList(),
                 e.owner.displayName,
                 own,
                 e.basedOn == null ? null : e.basedOn.id,

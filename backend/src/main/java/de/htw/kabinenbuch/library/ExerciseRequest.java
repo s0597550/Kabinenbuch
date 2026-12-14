@@ -54,7 +54,10 @@ public record ExerciseRequest(
 
         @Valid
         @Size(max = 10, message = "Höchstens 10 Varianten")
-        List<VariantDto> variants
+        List<VariantDto> variants,
+
+        @Size(max = 5, message = "Höchstens 5 Video-Links")
+        List<@Size(max = 500, message = "Link ist zu lang") String> mediaLinks
 ) {
 
     @JsonIgnore
@@ -84,5 +87,9 @@ public record ExerciseRequest(
 
     public List<VariantDto> variantsOrEmpty() {
         return variants == null ? List.of() : variants;
+    }
+
+    public List<String> mediaLinksOrEmpty() {
+        return mediaLinks == null ? List.of() : mediaLinks;
     }
 }

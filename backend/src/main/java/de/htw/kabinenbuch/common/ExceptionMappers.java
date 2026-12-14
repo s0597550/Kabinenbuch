@@ -15,6 +15,11 @@ public class ExceptionMappers {
     }
 
     @ServerExceptionMapper
+    public Response badRequest(BadRequestException e) {
+        return error(Response.Status.BAD_REQUEST, e.getMessage());
+    }
+
+    @ServerExceptionMapper
     public Response notFound(NotFoundException e) {
         return error(Response.Status.NOT_FOUND, e.getMessage());
     }

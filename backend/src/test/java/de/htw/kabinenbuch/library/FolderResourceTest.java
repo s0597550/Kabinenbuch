@@ -15,9 +15,9 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.notNullValue;
 
 @QuarkusTest
-class FolderResourceTest {
+public class FolderResourceTest {
 
-    static long createFolder(String cookie, String name) {
+    public static long createFolder(String cookie, String name) {
         return as(cookie)
                 .body(Map.of("name", name, "description", "Testordner"))
                 .when().post("/api/folders")

@@ -1,7 +1,10 @@
 package de.htw.kabinenbuch.library;
 
 import de.htw.kabinenbuch.common.NotFoundException;
+import de.htw.kabinenbuch.media.MediaLink;
+import de.htw.kabinenbuch.media.MediaLinkService;
 import de.htw.kabinenbuch.user.AppUser;
+import de.htw.kabinenbuch.visibility.Visibility;
 import de.htw.kabinenbuch.visibility.VisibilityPolicy;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -24,6 +27,9 @@ public class ExerciseService {
     @Inject
     VisibilityPolicy visibility;
 
+    @Inject
+    MediaLinkService mediaLinkService;
+
     /** Übungen eines Ordners, gefiltert nach dem, was der Nutzer sehen darf. */
     public List<ExerciseSummaryDto> listInFolder(AppUser viewer, long folderId) {
         Folder folder = folderService.findVisible(viewer, folderId);
@@ -40,9 +46,10 @@ public class ExerciseService {
     @Transactional
     public ExerciseDto create(AppUser user, ExerciseRequest request) {
         Folder folder = folderService.findEditable(user, request.folderId());
+        List<MediaLink> links = mediaLinkService.parseAll(request.mediaLinksOrEmpty());
         Exercise exercise = new Exercise();
         exercise.owner = user;
-        apply(exercise, folder, request);
+        apply(exercise, folder, request, links);
         exercises.persist(exercise);
         return ExerciseDto.from(exercise, user);
     }
@@ -51,7 +58,17 @@ public class ExerciseService {
     public ExerciseDto update(AppUser user, long id, ExerciseRequest request) {
         Exercise exercise = findEditable(user, id);
         Folder folder = folderService.findEditable(user, request.folderId());
-        apply(exercise, folder, request);
+        List<MediaLink> links = mediaLinkService.parseAll(request.mediaLinksOrEmpty());
+        apply(exercise, folder, request, links);
+        exercises.flush();
+        return ExerciseDto.from(exercise, user);
+    }
+
+    /** Einzelne Übung veröffentlichen oder wieder privat machen. */
+    @Transactional
+    public ExerciseDto setVisibility(AppUser user, long id, Visibility visibility) {
+        Exercise exercise = findEditable(user, id);
+        exercise.visibility = visibility;
         exercises.flush();
         return ExerciseDto.from(exercise, user);
     }
@@ -74,7 +91,7 @@ public class ExerciseService {
     }
 
     /** Überträgt die Eingaben auf die Entität; Material und Varianten werden komplett ersetzt. */
-    private static void apply(Exercise exercise, Folder folder, ExerciseRequest request) {
+    private static void apply(Exercise exercise, Folder folder, ExerciseRequest request, List<MediaLink> links) {
         exercise.folder = folder;
         exercise.title = request.title().trim();
         exercise.description = FolderService.blankToNull(request.description());
@@ -88,5 +105,7 @@ public class ExerciseService {
         request.materialsOrEmpty().forEach(m -> exercise.materials.add(m.toEntity()));
         exercise.variants.clear();
         request.variantsOrEmpty().forEach(v -> exercise.variants.add(v.toEntity()));
+        exercise.mediaLinks.clear();
+        exercise.mediaLinks.addAll(links);
     }
 }

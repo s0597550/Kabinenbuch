@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Links zu YouTube-Videos oder Instagram-Beiträgen einer Übung (nur die Adresse, kein Video) -->
+    <changeSet id="003-create-exercise-media-link" author="gruppe13">
+        <createTable tableName="exercise_media_link">
+            <column name="exercise_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_media_link_exercise"
+                             referencedTableName="exercise" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+            <column name="position" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="url" type="VARCHAR(500)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="platform" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="video_id" type="VARCHAR(20)"/>
+        </createTable>
+        <addPrimaryKey tableName="exercise_media_link" columnNames="exercise_id, position" constraintName="pk_exercise_media_link"/>
+    </changeSet>
+
+</databaseChangeLog>

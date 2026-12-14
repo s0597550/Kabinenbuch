@@ -3,6 +3,7 @@ package de.htw.kabinenbuch.library;
 import de.htw.kabinenbuch.common.ConflictException;
 import de.htw.kabinenbuch.common.NotFoundException;
 import de.htw.kabinenbuch.user.AppUser;
+import de.htw.kabinenbuch.visibility.Visibility;
 import de.htw.kabinenbuch.visibility.VisibilityPolicy;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -63,6 +64,15 @@ public class FolderService {
         }
         folder.name = name;
         folder.description = blankToNull(request.description());
+        folders.flush();
+        return FolderDto.from(folder, exercises.count("folder", folder));
+    }
+
+    /** Ordner veröffentlichen oder wieder privat machen (gilt für alle Übungen darin). */
+    @Transactional
+    public FolderDto setVisibility(AppUser user, long id, Visibility visibility) {
+        Folder folder = findEditable(user, id);
+        folder.visibility = visibility;
         folders.flush();
         return FolderDto.from(folder, exercises.count("folder", folder));
     }

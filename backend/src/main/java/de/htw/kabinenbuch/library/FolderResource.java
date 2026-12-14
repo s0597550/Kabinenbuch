@@ -1,6 +1,7 @@
 package de.htw.kabinenbuch.library;
 
 import de.htw.kabinenbuch.user.CurrentUser;
+import de.htw.kabinenbuch.visibility.VisibilityRequest;
 import io.quarkus.security.Authenticated;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
@@ -8,6 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.PATCH;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
@@ -62,6 +64,13 @@ public class FolderResource {
     @Operation(summary = "Ordner umbenennen oder Beschreibung ändern")
     public FolderDto update(@PathParam("id") long id, @Valid @NotNull FolderRequest request) {
         return folderService.update(currentUser.get(), id, request);
+    }
+
+    @PATCH
+    @Path("/{id}/visibility")
+    @Operation(summary = "Ordner veröffentlichen oder privat machen")
+    public FolderDto setVisibility(@PathParam("id") long id, @Valid @NotNull VisibilityRequest request) {
+        return folderService.setVisibility(currentUser.get(), id, request.visibility());
     }
 
     @DELETE
