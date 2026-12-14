@@ -1,0 +1,40 @@
+# Startet die komplette Anwendung mit einem Befehl:
+#   docker compose up --build
+# Danach im Browser: http://localhost:8080
+services:
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: kabinenbuch
+      POSTGRES_USER: kabinenbuch
+      POSTGRES_PASSWORD: kabinenbuch
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kabinenbuch -d kabinenbuch"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/kabinenbuch
+      DB_USER: kabinenbuch
+      DB_PASSWORD: kabinenbuch
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8081:8080"   # direkt erreichbar, z. B. Swagger: http://localhost:8081/q/swagger-ui
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"     # Anwendung: http://localhost:8080 (Handy: http://<IP-des-Laptops>:8080)
+
+volumes:
+  db-data:

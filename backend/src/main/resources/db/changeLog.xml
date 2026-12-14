@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Haupt-Changelog von Liquibase.
+  Jede Datenbankänderung kommt als eigene Datei in db/changes/ und wird hier eingetragen.
+  Bereits ausgeführte Changesets werden NIE nachträglich geändert, sondern durch neue ergänzt.
+-->
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Schritt 3 ergänzt hier: db/changes/001-users.xml -->
+
+</databaseChangeLog>

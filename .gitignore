@@ -1,0 +1,19 @@
+# Betriebssystem / IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# Backend (Maven)
+backend/target/
+
+# Frontend (Node)
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+
+# Lokale Umgebungsdateien (niemals committen)
+.env
+*.local
