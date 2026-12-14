@@ -23,6 +23,9 @@ services:
       DB_URL: jdbc:postgresql://db:5432/kabinenbuch
       DB_USER: kabinenbuch
       DB_PASSWORD: kabinenbuch
+      # Schlüssel für das Login-Cookie. Für den lokalen Betrieb genügt dieser Wert;
+      # auf einem echten Server unbedingt durch einen eigenen, geheimen Wert ersetzen.
+      SESSION_KEY: lokal-nur-fuer-entwicklung-kabinenbuch-2026
     depends_on:
       db:
         condition: service_healthy
