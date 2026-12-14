@@ -1,0 +1,120 @@
+import { api } from './client'
+
+export type Visibility = 'PRIVATE' | 'PUBLIC'
+export type Topic =
+  | 'AUFWAERMEN' | 'PASSSPIEL' | 'BALLKONTROLLE' | 'DRIBBLING' | 'TORABSCHLUSS' | 'ZWEIKAMPF'
+  | 'UMSCHALTSPIEL' | 'PRESSING' | 'SPIELAUFBAU' | 'SPIELFORM' | 'KOORDINATION' | 'KONDITION' | 'TORWART'
+export type AgeGroup = 'U7' | 'U9' | 'U11' | 'U13' | 'U15' | 'U17' | 'U19' | 'SENIOREN' | 'ALLE'
+export type FieldSize = 'VIERTEL' | 'HALB' | 'GANZ'
+export type MaterialType =
+  | 'HUETCHEN' | 'BALL' | 'MINITOR' | 'TOR' | 'LEIBCHEN' | 'STANGE' | 'KOORDINATIONSLEITER' | 'RINGE'
+
+export interface Folder {
+  id: number
+  name: string
+  description: string | null
+  visibility: Visibility
+  exerciseCount: number
+  createdAt: string
+  updatedAt: string
+}
+
+export interface FolderInput {
+  name: string
+  description?: string | null
+}
+
+export interface Material {
+  type: MaterialType
+  quantity: number
+}
+
+export interface Variant {
+  minPlayers: number
+  maxPlayers: number
+  fieldSize: FieldSize | null
+  description: string
+}
+
+export interface ExerciseInput {
+  folderId: number
+  title: string
+  description: string | null
+  topic: Topic
+  ageGroup: AgeGroup
+  minPlayers: number
+  maxPlayers: number
+  fieldSize: FieldSize
+  durationMinutes: number | null
+  materials: Material[]
+  variants: Variant[]
+}
+
+export interface Exercise extends ExerciseInput {
+  id: number
+  folderName: string
+  visibility: Visibility
+  ownerName: string
+  own: boolean
+  basedOnId: number | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface ExerciseSummary {
+  id: number
+  folderId: number
+  title: string
+  topic: Topic
+  ageGroup: AgeGroup
+  minPlayers: number
+  maxPlayers: number
+  fieldSize: FieldSize
+  durationMinutes: number | null
+  visibility: Visibility
+  variantCount: number
+}
+
+// ---------- Ordner ----------
+
+export async function listFolders(): Promise<Folder[]> {
+  return (await api.get<Folder[]>('/folders')).data
+}
+
+export async function getFolder(id: number): Promise<Folder> {
+  return (await api.get<Folder>(`/folders/${id}`)).data
+}
+
+export async function createFolder(input: FolderInput): Promise<Folder> {
+  return (await api.post<Folder>('/folders', input)).data
+}
+
+export async function updateFolder(id: number, input: FolderInput): Promise<Folder> {
+  return (await api.put<Folder>(`/folders/${id}`, input)).data
+}
+
+export async function deleteFolder(id: number): Promise<void> {
+  await api.delete(`/folders/${id}`)
+}
+
+// ---------- Übungen ----------
+
+export async function listExercises(folderId: number): Promise<ExerciseSummary[]> {
+  return (await api.get<ExerciseSummary[]>('/exercises', { params: { folderId } })).data
+}
+
+export async function getExercise(id: number): Promise<Exercise> {
+  return (await api.get<Exercise>(`/exercises/${id}`)).data
+}
+
+export async function createExercise(input: ExerciseInput): Promise<Exercise> {
+  return (await api.post<Exercise>('/exercises', input)).data
+}
+
+export async function updateExercise(id: number, input: ExerciseInput): Promise<Exercise> {
+  return (await api.put<Exercise>(`/exercises/${id}`, input)).data
+}
+
+export async function deleteExercise(id: number): Promise<void> {
+  await api.delete(`/exercises/${id}`)
+}

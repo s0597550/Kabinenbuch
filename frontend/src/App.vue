@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { RouterLink, RouterView, useRouter } from 'vue-router'
 import Button from 'primevue/button'
+import Toast from 'primevue/toast'
+import ConfirmDialog from 'primevue/confirmdialog'
 import { useAuthStore } from './stores/auth'
 
 const auth = useAuthStore()
@@ -50,6 +52,9 @@ async function logout() {
   <main class="container">
     <RouterView />
   </main>
+
+  <Toast position="bottom-center" />
+  <ConfirmDialog :style="{ width: '26rem' }" :breakpoints="{ '575px': '92vw' }" />
 </template>
 
 <style scoped>

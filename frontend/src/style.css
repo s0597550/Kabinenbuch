@@ -18,3 +18,8 @@ body {
   margin: 0 auto;
   padding: 0 1rem 3rem;
 }
+
+/* Buttons, die als Link gerendert werden (as="router-link"), nicht unterstreichen */
+a.p-button {
+  text-decoration: none;
+}

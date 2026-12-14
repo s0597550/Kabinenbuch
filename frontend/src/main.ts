@@ -1,6 +1,8 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import PrimeVue from 'primevue/config'
+import ToastService from 'primevue/toastservice'
+import ConfirmationService from 'primevue/confirmationservice'
 import { definePreset } from '@primeuix/themes'
 import Aura from '@primeuix/themes/aura'
 import 'primeicons/primeicons.css'
@@ -38,5 +40,8 @@ app.use(PrimeVue, {
     options: { darkModeSelector: false },
   },
 })
+
+app.use(ToastService)
+app.use(ConfirmationService)
 
 app.mount('#app')

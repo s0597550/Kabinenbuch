@@ -33,6 +33,29 @@ const router = createRouter({
       component: () => import('../views/MyFoldersView.vue'),
       meta: { requiresAuth: true },
     },
+    {
+      path: '/ordner/:id(\\d+)',
+      name: 'folder',
+      component: () => import('../views/FolderView.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/uebungen/neu',
+      name: 'exercise-new',
+      component: () => import('../views/ExerciseFormView.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/uebungen/:id(\\d+)',
+      name: 'exercise',
+      component: () => import('../views/ExerciseView.vue'),
+    },
+    {
+      path: '/uebungen/:id(\\d+)/bearbeiten',
+      name: 'exercise-edit',
+      component: () => import('../views/ExerciseFormView.vue'),
+      meta: { requiresAuth: true },
+    },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })
