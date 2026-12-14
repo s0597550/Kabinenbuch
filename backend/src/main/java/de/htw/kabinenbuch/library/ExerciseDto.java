@@ -1,5 +1,6 @@
 package de.htw.kabinenbuch.library;
 
+import de.htw.kabinenbuch.diagram.DiagramDto;
 import de.htw.kabinenbuch.media.MediaLinkDto;
 import de.htw.kabinenbuch.user.AppUser;
 import de.htw.kabinenbuch.visibility.Visibility;
@@ -29,6 +30,7 @@ public record ExerciseDto(
         List<MaterialDto> materials,
         List<VariantDto> variants,
         List<MediaLinkDto> mediaLinks,
+        DiagramDto diagram,
         String ownerName,
         boolean own,
         int likeCount,
@@ -45,8 +47,10 @@ public record ExerciseDto(
     /**
      * @param myRating       eigene Bewertung des Nutzers oder null
      * @param basedOnVisible darf der Nutzer das Original sehen? Nur dann werden Titel und Autor genannt.
+     * @param diagram        bereits eingelesene Spielfeldskizze oder null
      */
-    public static ExerciseDto from(Exercise e, AppUser viewer, Integer myRating, boolean basedOnVisible) {
+    public static ExerciseDto from(Exercise e, AppUser viewer, Integer myRating, boolean basedOnVisible,
+                                   DiagramDto diagram) {
         boolean own = viewer != null && Objects.equals(viewer.id, e.owner.id);
         boolean showBasedOn = e.basedOn != null && basedOnVisible;
         return new ExerciseDto(
@@ -65,6 +69,7 @@ public record ExerciseDto(
                 e.materials.stream().map(MaterialDto::from).toList(),
                 e.variants.stream().map(VariantDto::from).toList(),
                 e.mediaLinks.stream().map(MediaLinkDto::from).toList(),
+                diagram,
                 e.owner.displayName,
                 own,
                 e.likeCount,

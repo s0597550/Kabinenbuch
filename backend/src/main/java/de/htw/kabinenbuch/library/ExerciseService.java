@@ -1,6 +1,7 @@
 package de.htw.kabinenbuch.library;
 
 import de.htw.kabinenbuch.common.NotFoundException;
+import de.htw.kabinenbuch.diagram.DiagramValidator;
 import de.htw.kabinenbuch.media.MediaLink;
 import de.htw.kabinenbuch.media.MediaLinkService;
 import de.htw.kabinenbuch.user.AppUser;
@@ -33,6 +34,9 @@ public class ExerciseService {
     @Inject
     RatingLookup ratings;
 
+    @Inject
+    DiagramValidator diagrams;
+
     /** Übungen eines Ordners, gefiltert nach dem, was der Nutzer sehen darf. */
     public List<ExerciseSummaryDto> listInFolder(AppUser viewer, long folderId) {
         Folder folder = folderService.findVisible(viewer, folderId);
@@ -50,7 +54,7 @@ public class ExerciseService {
     public ExerciseDto toDto(Exercise exercise, AppUser viewer) {
         Integer myRating = viewer == null ? null : ratings.ratingOf(viewer, exercise);
         boolean basedOnVisible = exercise.basedOn != null && visibility.canView(viewer, exercise.basedOn);
-        return ExerciseDto.from(exercise, viewer, myRating, basedOnVisible);
+        return ExerciseDto.from(exercise, viewer, myRating, basedOnVisible, diagrams.fromJson(exercise.diagramJson));
     }
 
     @Transactional
@@ -60,6 +64,7 @@ public class ExerciseService {
         Exercise exercise = new Exercise();
         exercise.owner = user;
         apply(exercise, folder, request, links);
+        exercise.diagramJson = diagrams.toJson(request.diagram());
         exercises.persist(exercise);
         return toDto(exercise, user);
     }
@@ -70,6 +75,7 @@ public class ExerciseService {
         Folder folder = folderService.findEditable(user, request.folderId());
         List<MediaLink> links = mediaLinkService.parseAll(request.mediaLinksOrEmpty());
         apply(exercise, folder, request, links);
+        exercise.diagramJson = diagrams.toJson(request.diagram());
         exercises.flush();
         return toDto(exercise, user);
     }

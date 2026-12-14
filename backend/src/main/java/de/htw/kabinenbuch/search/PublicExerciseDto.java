@@ -22,6 +22,7 @@ public record PublicExerciseDto(
         Integer durationMinutes,
         int variantCount,
         boolean hasVideo,
+        boolean hasDiagram,
         String ownerName,
         int likeCount,
         int dislikeCount,
@@ -32,7 +33,7 @@ public record PublicExerciseDto(
     public static PublicExerciseDto from(Exercise e) {
         boolean hasVideo = e.mediaLinks.stream().anyMatch(l -> l.platform == Platform.YOUTUBE);
         return new PublicExerciseDto(e.id, e.title, e.topic, e.ageGroup, e.minPlayers, e.maxPlayers,
-                e.fieldSize, e.durationMinutes, e.variants.size(), hasVideo, e.owner.displayName,
+                e.fieldSize, e.durationMinutes, e.variants.size(), hasVideo, e.diagramJson != null, e.owner.displayName,
                 e.likeCount, e.dislikeCount, e.copyCount, e.createdAt);
     }
 }

@@ -1,6 +1,7 @@
 package de.htw.kabinenbuch.library;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import de.htw.kabinenbuch.diagram.DiagramDto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Max;
@@ -57,7 +58,11 @@ public record ExerciseRequest(
         List<VariantDto> variants,
 
         @Size(max = 5, message = "Höchstens 5 Video-Links")
-        List<@Size(max = 500, message = "Link ist zu lang") String> mediaLinks
+        List<@Size(max = 500, message = "Link ist zu lang") String> mediaLinks,
+
+        /** Spielfeldskizze aus dem Übungsersteller; null = keine Skizze. */
+        @Valid
+        DiagramDto diagram
 ) {
 
     @JsonIgnore
