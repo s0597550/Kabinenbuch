@@ -20,7 +20,7 @@ const features = [
   <section class="feature-grid">
     <Card v-for="f in features" :key="f.title">
       <template #title>
-        <i :class="f.icon" class="feature-icon" aria-hidden="true"></i>
+        <i :class="f.icon" class="feature-icon" aria-hidden="true" />
         {{ f.title }}
       </template>
       <template #content>

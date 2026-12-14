@@ -5,7 +5,7 @@ import { RouterLink, RouterView } from 'vue-router'
 <template>
   <header class="topbar">
     <RouterLink to="/" class="brand">
-      <img src="/favicon.svg" alt="" width="28" height="28" />
+      <img src="/favicon.svg" alt="" width="28" height="28">
       <span>Kabinenbuch</span>
     </RouterLink>
   </header>
