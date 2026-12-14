@@ -37,8 +37,10 @@ public class DiscoverResource {
             @QueryParam("players") @Min(value = 1, message = "Spielerzahl mindestens 1")
             @Max(value = 40, message = "Spielerzahl höchstens 40") Integer players,
             @QueryParam("field") FieldSize field,
+            @QueryParam("sort") @DefaultValue("neu") String sort,
             @QueryParam("page") @DefaultValue("0") @Min(0) int page,
             @QueryParam("size") @DefaultValue("20") @Min(1) @Max(50) int size) {
-        return searchService.discover(new DiscoverFilter(text, topic, ageGroup, players, field), page, size);
+        boolean popular = "beliebt".equals(sort);
+        return searchService.discover(new DiscoverFilter(text, topic, ageGroup, players, field, popular), page, size);
     }
 }

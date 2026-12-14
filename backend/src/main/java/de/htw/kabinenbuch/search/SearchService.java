@@ -38,7 +38,9 @@ public class SearchService {
 
         TypedQuery<Exercise> query = em.createQuery(
                 "select e from Exercise e join e.folder f join fetch e.owner where " + where
-                        + " order by e.createdAt desc, e.id desc", Exercise.class);
+                        + (filter.popular()
+                            ? " order by (e.likeCount - e.dislikeCount) desc, e.copyCount desc, e.createdAt desc, e.id desc"
+                            : " order by e.createdAt desc, e.id desc"), Exercise.class);
         params.forEach(query::setParameter);
         List<PublicExerciseDto> items = query
                 .setFirstResult(page * size)

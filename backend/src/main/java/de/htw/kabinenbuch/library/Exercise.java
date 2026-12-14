@@ -83,6 +83,16 @@ public class Exercise extends PanacheEntityBase {
     @JoinColumn(name = "based_on_id")
     public Exercise basedOn;
 
+    /** Anzahl Daumen hoch / runter und Übernahmen – von der Community-Komponente gepflegt. */
+    @Column(name = "like_count", nullable = false)
+    public int likeCount;
+
+    @Column(name = "dislike_count", nullable = false)
+    public int dislikeCount;
+
+    @Column(name = "copy_count", nullable = false)
+    public int copyCount;
+
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "exercise_material", joinColumns = @JoinColumn(name = "exercise_id"))
     public List<Material> materials = new ArrayList<>();

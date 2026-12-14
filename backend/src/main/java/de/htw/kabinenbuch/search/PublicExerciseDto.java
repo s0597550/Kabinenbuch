@@ -23,12 +23,16 @@ public record PublicExerciseDto(
         int variantCount,
         boolean hasVideo,
         String ownerName,
+        int likeCount,
+        int dislikeCount,
+        int copyCount,
         OffsetDateTime createdAt
 ) {
 
     public static PublicExerciseDto from(Exercise e) {
         boolean hasVideo = e.mediaLinks.stream().anyMatch(l -> l.platform == Platform.YOUTUBE);
         return new PublicExerciseDto(e.id, e.title, e.topic, e.ageGroup, e.minPlayers, e.maxPlayers,
-                e.fieldSize, e.durationMinutes, e.variants.size(), hasVideo, e.owner.displayName, e.createdAt);
+                e.fieldSize, e.durationMinutes, e.variants.size(), hasVideo, e.owner.displayName,
+                e.likeCount, e.dislikeCount, e.copyCount, e.createdAt);
     }
 }

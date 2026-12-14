@@ -31,13 +31,24 @@ public record ExerciseDto(
         List<MediaLinkDto> mediaLinks,
         String ownerName,
         boolean own,
+        int likeCount,
+        int dislikeCount,
+        int copyCount,
+        Integer myRating,
         Long basedOnId,
+        String basedOnTitle,
+        String basedOnOwnerName,
         OffsetDateTime createdAt,
         OffsetDateTime updatedAt
 ) {
 
-    public static ExerciseDto from(Exercise e, AppUser viewer) {
+    /**
+     * @param myRating       eigene Bewertung des Nutzers oder null
+     * @param basedOnVisible darf der Nutzer das Original sehen? Nur dann werden Titel und Autor genannt.
+     */
+    public static ExerciseDto from(Exercise e, AppUser viewer, Integer myRating, boolean basedOnVisible) {
         boolean own = viewer != null && Objects.equals(viewer.id, e.owner.id);
+        boolean showBasedOn = e.basedOn != null && basedOnVisible;
         return new ExerciseDto(
                 e.id,
                 e.folder.id,
@@ -56,7 +67,13 @@ public record ExerciseDto(
                 e.mediaLinks.stream().map(MediaLinkDto::from).toList(),
                 e.owner.displayName,
                 own,
-                e.basedOn == null ? null : e.basedOn.id,
+                e.likeCount,
+                e.dislikeCount,
+                e.copyCount,
+                myRating,
+                showBasedOn ? e.basedOn.id : null,
+                showBasedOn ? e.basedOn.title : null,
+                showBasedOn ? e.basedOn.owner.displayName : null,
                 e.createdAt,
                 e.updatedAt);
     }

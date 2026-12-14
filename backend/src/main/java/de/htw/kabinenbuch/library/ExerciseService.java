@@ -30,6 +30,9 @@ public class ExerciseService {
     @Inject
     MediaLinkService mediaLinkService;
 
+    @Inject
+    RatingLookup ratings;
+
     /** Übungen eines Ordners, gefiltert nach dem, was der Nutzer sehen darf. */
     public List<ExerciseSummaryDto> listInFolder(AppUser viewer, long folderId) {
         Folder folder = folderService.findVisible(viewer, folderId);
@@ -40,7 +43,14 @@ public class ExerciseService {
     }
 
     public ExerciseDto get(AppUser viewer, long id) {
-        return ExerciseDto.from(findVisible(viewer, id), viewer);
+        return toDto(findVisible(viewer, id), viewer);
+    }
+
+    /** Vollständige Ausgabe inklusive eigener Bewertung und Verweis auf das Original. */
+    public ExerciseDto toDto(Exercise exercise, AppUser viewer) {
+        Integer myRating = viewer == null ? null : ratings.ratingOf(viewer, exercise);
+        boolean basedOnVisible = exercise.basedOn != null && visibility.canView(viewer, exercise.basedOn);
+        return ExerciseDto.from(exercise, viewer, myRating, basedOnVisible);
     }
 
     @Transactional
@@ -51,7 +61,7 @@ public class ExerciseService {
         exercise.owner = user;
         apply(exercise, folder, request, links);
         exercises.persist(exercise);
-        return ExerciseDto.from(exercise, user);
+        return toDto(exercise, user);
     }
 
     @Transactional
@@ -61,7 +71,7 @@ public class ExerciseService {
         List<MediaLink> links = mediaLinkService.parseAll(request.mediaLinksOrEmpty());
         apply(exercise, folder, request, links);
         exercises.flush();
-        return ExerciseDto.from(exercise, user);
+        return toDto(exercise, user);
     }
 
     /** Einzelne Übung veröffentlichen oder wieder privat machen. */
@@ -70,12 +80,18 @@ public class ExerciseService {
         Exercise exercise = findEditable(user, id);
         exercise.visibility = visibility;
         exercises.flush();
-        return ExerciseDto.from(exercise, user);
+        return toDto(exercise, user);
     }
 
     @Transactional
     public void delete(AppUser user, long id) {
-        exercises.delete(findEditable(user, id));
+        Exercise exercise = findEditable(user, id);
+        Exercise original = exercise.basedOn;
+        exercises.delete(exercise);
+        if (original != null) {
+            exercises.flush();
+            original.copyCount = (int) exercises.count("basedOn", original);
+        }
     }
 
     public Exercise findVisible(AppUser viewer, long id) {

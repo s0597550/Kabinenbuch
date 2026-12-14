@@ -1,5 +1,9 @@
 package de.htw.kabinenbuch.library;
 
+import de.htw.kabinenbuch.community.CommunityService;
+import de.htw.kabinenbuch.community.CopyRequest;
+import de.htw.kabinenbuch.community.RateRequest;
+import de.htw.kabinenbuch.community.RatingSummary;
 import de.htw.kabinenbuch.user.CurrentUser;
 import de.htw.kabinenbuch.visibility.VisibilityRequest;
 import io.quarkus.security.Authenticated;
@@ -36,6 +40,9 @@ public class ExerciseResource {
 
     @Inject
     ExerciseService exerciseService;
+
+    @Inject
+    CommunityService communityService;
 
     @Inject
     CurrentUser currentUser;
@@ -77,6 +84,31 @@ public class ExerciseResource {
     @Operation(summary = "Übung veröffentlichen oder privat machen")
     public ExerciseDto setVisibility(@PathParam("id") long id, @Valid @NotNull VisibilityRequest request) {
         return exerciseService.setVisibility(currentUser.get(), id, request.visibility());
+    }
+
+    @PUT
+    @Path("/{id}/rating")
+    @Authenticated
+    @Operation(summary = "Öffentliche Übung bewerten: 1 = Daumen hoch, -1 = Daumen runter")
+    public RatingSummary rate(@PathParam("id") long id, @Valid @NotNull RateRequest request) {
+        return communityService.rate(currentUser.get(), id, request.value());
+    }
+
+    @DELETE
+    @Path("/{id}/rating")
+    @Authenticated
+    @Operation(summary = "Eigene Bewertung zurücknehmen")
+    public RatingSummary removeRating(@PathParam("id") long id) {
+        return communityService.removeRating(currentUser.get(), id);
+    }
+
+    @POST
+    @Path("/{id}/copy")
+    @Authenticated
+    @Operation(summary = "Übung als private Kopie in einen eigenen Ordner übernehmen")
+    public Response copy(@PathParam("id") long id, @Valid @NotNull CopyRequest request) {
+        ExerciseDto copy = communityService.copy(currentUser.get(), id, request.folderId());
+        return Response.created(URI.create("/api/exercises/" + copy.id())).entity(copy).build();
     }
 
     @DELETE

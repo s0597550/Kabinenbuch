@@ -13,5 +13,6 @@
     <include file="db/changes/001-users.xml"/>
     <include file="db/changes/002-folders-exercises.xml"/>
     <include file="db/changes/003-media-links.xml"/>
+    <include file="db/changes/004-ratings-copies.xml"/>
 
 </databaseChangeLog>
