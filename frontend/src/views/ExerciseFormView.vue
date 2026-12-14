@@ -15,6 +15,7 @@ import {
 } from '../api/library'
 import { errorMessage } from '../api/errors'
 import { validateExercise } from '../utils/exerciseForm'
+import { looksLikeMediaLink } from '../utils/media'
 import { AGE_GROUP_LABELS, FIELD_SIZE_LABELS, MATERIAL_LABELS, TOPIC_LABELS, toOptions } from '../utils/labels'
 
 const route = useRoute()
@@ -48,6 +49,7 @@ const form = reactive<ExerciseInput>({
   durationMinutes: 15,
   materials: [],
   variants: [],
+  mediaLinks: [],
 })
 
 onMounted(async () => {
@@ -67,6 +69,7 @@ onMounted(async () => {
         durationMinutes: ex.durationMinutes,
         materials: ex.materials.map((m) => ({ ...m })),
         variants: ex.variants.map((v) => ({ ...v })),
+        mediaLinks: ex.mediaLinks.map((l) => l.url),
       })
     } else if (!form.folderId && folders.value.length) {
       form.folderId = folders.value[0].id
@@ -93,8 +96,16 @@ function addVariant() {
   })
 }
 
+function addLink() {
+  form.mediaLinks.push('')
+}
+
 async function submit() {
+  form.mediaLinks = form.mediaLinks.map((l) => l.trim()).filter((l) => l.length > 0)
   errors.value = validateExercise(form)
+  form.mediaLinks.forEach((l) => {
+    if (!looksLikeMediaLink(l)) errors.value.push(`Kein gültiger YouTube- oder Instagram-Link: ${l}`)
+  })
   if (errors.value.length) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
     return
@@ -240,6 +251,35 @@ async function submit() {
         />
       </fieldset>
 
+      <fieldset class="panel">
+        <legend>Videos &amp; Links</legend>
+        <p class="hint">
+          YouTube-Videos werden direkt in der Übung abgespielt, Instagram-Reels als Link geöffnet.
+          Es wird nur die Adresse gespeichert.
+        </p>
+        <div v-for="(_, i) in form.mediaLinks" :key="i" class="row">
+          <i class="pi pi-link link-icon" aria-hidden="true" />
+          <InputText
+            v-model="form.mediaLinks[i]"
+            class="grow"
+            placeholder="https://youtu.be/… oder https://www.instagram.com/reel/…"
+            inputmode="url"
+            autocapitalize="off"
+            :aria-label="`Link ${i + 1}`"
+          />
+          <Button icon="pi pi-times" variant="text" severity="secondary" rounded :aria-label="`Link ${i + 1} entfernen`" @click="form.mediaLinks.splice(i, 1)" />
+        </div>
+        <Button
+          type="button"
+          label="Link hinzufügen"
+          icon="pi pi-plus"
+          variant="outlined"
+          size="small"
+          :disabled="form.mediaLinks.length >= 5"
+          @click="addLink"
+        />
+      </fieldset>
+
       <div class="actions">
         <Button type="button" label="Abbrechen" severity="secondary" variant="text" @click="router.back()" />
         <Button type="submit" label="Speichern" icon="pi pi-check" :loading="saving" data-test="save" />
@@ -341,6 +381,9 @@ label {
   .variant-label {
     width: 100%;
   }
+}
+.link-icon {
+  color: var(--p-text-muted-color);
 }
 .actions {
   display: flex;

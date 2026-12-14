@@ -3,6 +3,7 @@ import { RouterLink, RouterView, useRouter } from 'vue-router'
 import Button from 'primevue/button'
 import Toast from 'primevue/toast'
 import ConfirmDialog from 'primevue/confirmdialog'
+import BackendStatus from './components/BackendStatus.vue'
 import { useAuthStore } from './stores/auth'
 
 const auth = useAuthStore()
@@ -52,6 +53,11 @@ async function logout() {
   <main class="container">
     <RouterView />
   </main>
+
+  <footer class="footer">
+    <span>Kabinenbuch · KBE-Projekt Gruppe 13 · HTW Berlin</span>
+    <BackendStatus />
+  </footer>
 
   <Toast position="bottom-center" />
   <ConfirmDialog :style="{ width: '26rem' }" :breakpoints="{ '575px': '92vw' }" />
@@ -106,6 +112,22 @@ async function logout() {
 }
 .nav-button {
   color: #fff !important;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+  border-top: 1px solid var(--p-surface-200);
+  font-size: 0.82rem;
+  color: var(--p-text-muted-color);
+}
+.footer :deep(.p-tag) {
+  font-size: 0.75rem;
 }
 /* Auf dem Handy nur Symbole statt Text, damit alles in eine Zeile passt */
 @media (max-width: 600px) {

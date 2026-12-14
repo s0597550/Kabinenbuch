@@ -36,6 +36,14 @@ export interface Variant {
   description: string
 }
 
+export type Platform = 'YOUTUBE' | 'INSTAGRAM'
+
+export interface MediaLink {
+  url: string
+  platform: Platform
+  videoId: string | null
+}
+
 export interface ExerciseInput {
   folderId: number
   title: string
@@ -48,10 +56,13 @@ export interface ExerciseInput {
   durationMinutes: number | null
   materials: Material[]
   variants: Variant[]
+  /** Eingegebene Adressen (YouTube/Instagram); das Backend prüft und normalisiert sie. */
+  mediaLinks: string[]
 }
 
-export interface Exercise extends ExerciseInput {
+export interface Exercise extends Omit<ExerciseInput, 'mediaLinks'> {
   id: number
+  mediaLinks: MediaLink[]
   folderName: string
   visibility: Visibility
   ownerName: string
@@ -93,6 +104,10 @@ export async function updateFolder(id: number, input: FolderInput): Promise<Fold
   return (await api.put<Folder>(`/folders/${id}`, input)).data
 }
 
+export async function setFolderVisibility(id: number, visibility: Visibility): Promise<Folder> {
+  return (await api.patch<Folder>(`/folders/${id}/visibility`, { visibility })).data
+}
+
 export async function deleteFolder(id: number): Promise<void> {
   await api.delete(`/folders/${id}`)
 }
@@ -113,6 +128,10 @@ export async function createExercise(input: ExerciseInput): Promise<Exercise> {
 
 export async function updateExercise(id: number, input: ExerciseInput): Promise<Exercise> {
   return (await api.put<Exercise>(`/exercises/${id}`, input)).data
+}
+
+export async function setExerciseVisibility(id: number, visibility: Visibility): Promise<Exercise> {
+  return (await api.patch<Exercise>(`/exercises/${id}/visibility`, { visibility })).data
 }
 
 export async function deleteExercise(id: number): Promise<void> {

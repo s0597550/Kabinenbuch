@@ -7,7 +7,9 @@ import Skeleton from 'primevue/skeleton'
 import { useConfirm } from 'primevue/useconfirm'
 import { useToast } from 'primevue/usetoast'
 import ExerciseFacts from '../components/ExerciseFacts.vue'
-import { deleteExercise, getExercise, type Exercise } from '../api/library'
+import MediaLinks from '../components/MediaLinks.vue'
+import VisibilitySwitch from '../components/VisibilitySwitch.vue'
+import { deleteExercise, getExercise, setExerciseVisibility, type Exercise, type Visibility } from '../api/library'
 import { errorMessage } from '../api/errors'
 import { FIELD_SIZE_LABELS, MATERIAL_LABELS, playersLabel } from '../utils/labels'
 
@@ -29,6 +31,22 @@ onMounted(async () => {
     loading.value = false
   }
 })
+
+async function changeVisibility(next: Visibility) {
+  if (!exercise.value) return
+  try {
+    exercise.value = await setExerciseVisibility(exercise.value.id, next)
+    toast.add({
+      severity: 'success',
+      summary: next === 'PUBLIC' ? 'Übung ist jetzt öffentlich' : 'Übung ist jetzt privat',
+      detail: next === 'PUBLIC' ? 'Sie erscheint auf der Startseite.' : undefined,
+      life: 3000,
+    })
+  } catch (e) {
+    toast.add({ severity: 'error', summary: 'Ändern fehlgeschlagen', detail: errorMessage(e), life: 4000 })
+    throw e
+  }
+}
 
 function askDelete() {
   const ex = exercise.value
@@ -65,6 +83,9 @@ function askDelete() {
       <RouterLink v-if="exercise.own" :to="`/ordner/${exercise.folderId}`" class="back">
         <i class="pi pi-arrow-left" aria-hidden="true" /> {{ exercise.folderName }}
       </RouterLink>
+      <RouterLink v-else to="/" class="back">
+        <i class="pi pi-arrow-left" aria-hidden="true" /> Alle öffentlichen Übungen
+      </RouterLink>
 
       <header class="page-header">
         <div>
@@ -73,17 +94,24 @@ function askDelete() {
           <p v-if="!exercise.own" class="owner">von {{ exercise.ownerName }}</p>
         </div>
         <div v-if="exercise.own" class="header-actions">
+          <VisibilitySwitch :visibility="exercise.visibility" label="Übung veröffentlichen" :change="changeVisibility" />
           <Button as="router-link" :to="`/uebungen/${exercise.id}/bearbeiten`" label="Bearbeiten" icon="pi pi-pencil" severity="secondary" />
           <Button icon="pi pi-trash" severity="danger" variant="outlined" aria-label="Übung löschen" @click="askDelete" />
         </div>
       </header>
 
       <div class="content-grid">
-        <article class="panel">
-          <h2>Ablauf</h2>
-          <p v-if="exercise.description" class="description">{{ exercise.description }}</p>
-          <p v-else class="muted">Keine Beschreibung.</p>
-        </article>
+        <div class="main">
+          <article class="panel">
+            <h2>Ablauf</h2>
+            <p v-if="exercise.description" class="description">{{ exercise.description }}</p>
+            <p v-else class="muted">Keine Beschreibung.</p>
+          </article>
+          <article v-if="exercise.mediaLinks.length" class="panel">
+            <h2>Videos &amp; Links</h2>
+            <MediaLinks :links="exercise.mediaLinks" />
+          </article>
+        </div>
 
         <aside class="side">
           <article class="panel">
@@ -146,7 +174,15 @@ h1 {
 }
 .header-actions {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
 }
 .content-grid {
   display: grid;
