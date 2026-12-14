@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Ordner eines Nutzers, z. B. „Passspiel“ -->
+    <changeSet id="002-create-folder" author="gruppe13">
+        <createTable tableName="folder">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="owner_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_folder_owner"
+                             referencedTableName="app_user" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+            <column name="name" type="VARCHAR(60)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(500)"/>
+            <column name="visibility" type="VARCHAR(10)" defaultValue="PRIVATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <createIndex tableName="folder" indexName="ix_folder_owner">
+            <column name="owner_id"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- Übung mit ihren Rahmenbedingungen -->
+    <changeSet id="002-create-exercise" author="gruppe13">
+        <createTable tableName="exercise">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="owner_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_exercise_owner"
+                             referencedTableName="app_user" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+            <column name="folder_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_exercise_folder"
+                             referencedTableName="folder" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+            <column name="title" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="topic" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="age_group" type="VARCHAR(10)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="min_players" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="max_players" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="field_size" type="VARCHAR(10)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="duration_minutes" type="INT"/>
+            <column name="visibility" type="VARCHAR(10)" defaultValue="PRIVATE">
+                <constraints nullable="false"/>
+            </column>
+            <!-- Spielfeldskizze aus dem Übungsersteller (Schritt 10) -->
+            <column name="diagram_json" type="TEXT"/>
+            <!-- Verweis auf das Original, wenn die Übung übernommen wurde (Schritt 9) -->
+            <column name="based_on_id" type="BIGINT">
+                <constraints foreignKeyName="fk_exercise_based_on"
+                             referencedTableName="exercise" referencedColumnNames="id" deleteSetNull="true"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <createIndex tableName="exercise" indexName="ix_exercise_folder">
+            <column name="folder_id"/>
+        </createIndex>
+        <createIndex tableName="exercise" indexName="ix_exercise_owner">
+            <column name="owner_id"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- Benötigtes Material einer Übung -->
+    <changeSet id="002-create-exercise-material" author="gruppe13">
+        <createTable tableName="exercise_material">
+            <column name="exercise_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_material_exercise"
+                             referencedTableName="exercise" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+            <column name="type" type="VARCHAR(30)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quantity" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey tableName="exercise_material" columnNames="exercise_id, type" constraintName="pk_exercise_material"/>
+    </changeSet>
+
+    <!-- Varianten für andere Spielerzahlen (Grundlage für Plan B) -->
+    <changeSet id="002-create-exercise-variant" author="gruppe13">
+        <createTable tableName="exercise_variant">
+            <column name="exercise_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_variant_exercise"
+                             referencedTableName="exercise" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+            <column name="position" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="min_players" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="max_players" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="field_size" type="VARCHAR(10)"/>
+            <column name="description" type="VARCHAR(500)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey tableName="exercise_variant" columnNames="exercise_id, position" constraintName="pk_exercise_variant"/>
+    </changeSet>
+
+</databaseChangeLog>

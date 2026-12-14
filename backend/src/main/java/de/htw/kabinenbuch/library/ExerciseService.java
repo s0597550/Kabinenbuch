@@ -1,0 +1,92 @@
+package de.htw.kabinenbuch.library;
+
+import de.htw.kabinenbuch.common.NotFoundException;
+import de.htw.kabinenbuch.user.AppUser;
+import de.htw.kabinenbuch.visibility.VisibilityPolicy;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+
+import java.util.List;
+
+/**
+ * Fachlogik für Übungen (Komponente Übungsbibliothek).
+ */
+@ApplicationScoped
+public class ExerciseService {
+
+    @Inject
+    ExerciseRepository exercises;
+
+    @Inject
+    FolderService folderService;
+
+    @Inject
+    VisibilityPolicy visibility;
+
+    /** Übungen eines Ordners, gefiltert nach dem, was der Nutzer sehen darf. */
+    public List<ExerciseSummaryDto> listInFolder(AppUser viewer, long folderId) {
+        Folder folder = folderService.findVisible(viewer, folderId);
+        return exercises.listByFolder(folder).stream()
+                .filter(e -> visibility.canView(viewer, e))
+                .map(ExerciseSummaryDto::from)
+                .toList();
+    }
+
+    public ExerciseDto get(AppUser viewer, long id) {
+        return ExerciseDto.from(findVisible(viewer, id), viewer);
+    }
+
+    @Transactional
+    public ExerciseDto create(AppUser user, ExerciseRequest request) {
+        Folder folder = folderService.findEditable(user, request.folderId());
+        Exercise exercise = new Exercise();
+        exercise.owner = user;
+        apply(exercise, folder, request);
+        exercises.persist(exercise);
+        return ExerciseDto.from(exercise, user);
+    }
+
+    @Transactional
+    public ExerciseDto update(AppUser user, long id, ExerciseRequest request) {
+        Exercise exercise = findEditable(user, id);
+        Folder folder = folderService.findEditable(user, request.folderId());
+        apply(exercise, folder, request);
+        exercises.flush();
+        return ExerciseDto.from(exercise, user);
+    }
+
+    @Transactional
+    public void delete(AppUser user, long id) {
+        exercises.delete(findEditable(user, id));
+    }
+
+    public Exercise findVisible(AppUser viewer, long id) {
+        return exercises.findByIdOptional(id)
+                .filter(e -> visibility.canView(viewer, e))
+                .orElseThrow(() -> new NotFoundException("Übung nicht gefunden"));
+    }
+
+    public Exercise findEditable(AppUser user, long id) {
+        return exercises.findByIdOptional(id)
+                .filter(e -> visibility.canEdit(user, e))
+                .orElseThrow(() -> new NotFoundException("Übung nicht gefunden"));
+    }
+
+    /** Überträgt die Eingaben auf die Entität; Material und Varianten werden komplett ersetzt. */
+    private static void apply(Exercise exercise, Folder folder, ExerciseRequest request) {
+        exercise.folder = folder;
+        exercise.title = request.title().trim();
+        exercise.description = FolderService.blankToNull(request.description());
+        exercise.topic = request.topic();
+        exercise.ageGroup = request.ageGroup();
+        exercise.minPlayers = request.minPlayers();
+        exercise.maxPlayers = request.maxPlayers();
+        exercise.fieldSize = request.fieldSize();
+        exercise.durationMinutes = request.durationMinutes();
+        exercise.materials.clear();
+        request.materialsOrEmpty().forEach(m -> exercise.materials.add(m.toEntity()));
+        exercise.variants.clear();
+        request.variantsOrEmpty().forEach(v -> exercise.variants.add(v.toEntity()));
+    }
+}

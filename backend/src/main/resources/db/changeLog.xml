@@ -11,5 +11,6 @@
                             http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <include file="db/changes/001-users.xml"/>
+    <include file="db/changes/002-folders-exercises.xml"/>
 
 </databaseChangeLog>
