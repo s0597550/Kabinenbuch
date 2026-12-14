@@ -16,6 +16,7 @@ function valid(): ExerciseInput {
     materials: [{ type: 'HUETCHEN', quantity: 8 }],
     variants: [{ minPlayers: 8, maxPlayers: 9, fieldSize: null, description: 'Zwei Dreiecke' }],
     mediaLinks: [],
+    diagram: null,
   }
 }
 

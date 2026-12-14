@@ -26,7 +26,7 @@ describe('HomeView', () => {
     vi.spyOn(discoverApi, 'discover').mockResolvedValue({
       items: [{
         id: 7, title: 'Rondo 4 gegen 2', topic: 'PASSSPIEL', ageGroup: 'ALLE', minPlayers: 6, maxPlayers: 6,
-        fieldSize: 'VIERTEL', durationMinutes: 10, variantCount: 1, hasVideo: true, ownerName: 'Coach Batu', likeCount: 2, dislikeCount: 0, copyCount: 1, createdAt: '',
+        fieldSize: 'VIERTEL', durationMinutes: 10, variantCount: 1, hasVideo: true, hasDiagram: false, ownerName: 'Coach Batu', likeCount: 2, dislikeCount: 0, copyCount: 1, createdAt: '',
       }],
       total: 1, page: 0, size: 12,
     })

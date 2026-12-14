@@ -8,6 +8,7 @@ import { useConfirm } from 'primevue/useconfirm'
 import { useToast } from 'primevue/usetoast'
 import ExerciseFacts from '../components/ExerciseFacts.vue'
 import MediaLinks from '../components/MediaLinks.vue'
+import DrillEditor from '../components/DrillEditor.vue'
 import VisibilitySwitch from '../components/VisibilitySwitch.vue'
 import RatingButtons from '../components/RatingButtons.vue'
 import CopyDialog from '../components/CopyDialog.vue'
@@ -151,6 +152,10 @@ function askDelete() {
 
       <div class="content-grid">
         <div class="main">
+          <article v-if="exercise.diagram" class="panel" data-test="diagram">
+            <h2>Spielfeldskizze</h2>
+            <DrillEditor :model-value="exercise.diagram" :field-size="exercise.fieldSize" readonly />
+          </article>
           <article class="panel">
             <h2>Ablauf</h2>
             <p v-if="exercise.description" class="description">{{ exercise.description }}</p>

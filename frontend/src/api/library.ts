@@ -1,4 +1,5 @@
 import { api } from './client'
+import type { Diagram } from '../utils/diagram'
 
 export type Visibility = 'PRIVATE' | 'PUBLIC'
 export type Topic =
@@ -58,6 +59,8 @@ export interface ExerciseInput {
   variants: Variant[]
   /** Eingegebene Adressen (YouTube/Instagram); das Backend prüft und normalisiert sie. */
   mediaLinks: string[]
+  /** Spielfeldskizze aus dem Übungsersteller; null = keine Skizze */
+  diagram: Diagram | null
 }
 
 export interface Exercise extends Omit<ExerciseInput, 'mediaLinks'> {

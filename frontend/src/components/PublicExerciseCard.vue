@@ -11,7 +11,10 @@ defineProps<{ exercise: PublicExercise }>()
   <RouterLink :to="`/uebungen/${exercise.id}`" class="card" data-test="public-exercise">
     <div class="head">
       <h3>{{ exercise.title }}</h3>
-      <i v-if="exercise.hasVideo" class="pi pi-youtube video" title="mit Video" aria-label="mit Video" />
+      <span class="badges">
+        <i v-if="exercise.hasDiagram" class="pi pi-map diagram" title="mit Spielfeldskizze" aria-label="mit Spielfeldskizze" />
+        <i v-if="exercise.hasVideo" class="pi pi-youtube video" title="mit Video" aria-label="mit Video" />
+      </span>
     </div>
     <ExerciseFacts v-bind="exercise" />
     <div class="foot">
@@ -50,6 +53,15 @@ h3 {
   font-size: 1.05rem;
   margin: 0;
   overflow-wrap: anywhere;
+}
+.badges {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+.diagram {
+  color: var(--p-primary-600);
+  font-size: 1.05rem;
 }
 .video {
   color: #e62117;

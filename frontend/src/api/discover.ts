@@ -12,6 +12,7 @@ export interface PublicExercise {
   durationMinutes: number | null
   variantCount: number
   hasVideo: boolean
+  hasDiagram: boolean
   ownerName: string
   likeCount: number
   dislikeCount: number

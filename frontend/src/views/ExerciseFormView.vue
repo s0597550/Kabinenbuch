@@ -16,6 +16,8 @@ import {
 import { errorMessage } from '../api/errors'
 import { validateExercise } from '../utils/exerciseForm'
 import { looksLikeMediaLink } from '../utils/media'
+import { toPayload } from '../utils/diagram'
+import DrillEditor from '../components/DrillEditor.vue'
 import { AGE_GROUP_LABELS, FIELD_SIZE_LABELS, MATERIAL_LABELS, TOPIC_LABELS, toOptions } from '../utils/labels'
 
 const route = useRoute()
@@ -50,6 +52,7 @@ const form = reactive<ExerciseInput>({
   materials: [],
   variants: [],
   mediaLinks: [],
+  diagram: null,
 })
 
 onMounted(async () => {
@@ -70,6 +73,7 @@ onMounted(async () => {
         materials: ex.materials.map((m) => ({ ...m })),
         variants: ex.variants.map((v) => ({ ...v })),
         mediaLinks: ex.mediaLinks.map((l) => l.url),
+        diagram: ex.diagram,
       })
     } else if (!form.folderId && folders.value.length) {
       form.folderId = folders.value[0].id
@@ -116,6 +120,7 @@ async function submit() {
       ...form,
       title: form.title.trim(),
       description: form.description?.trim() || null,
+      diagram: toPayload(form.diagram),
     }
     const saved = isEdit.value && editId.value !== null
       ? await updateExercise(editId.value, payload)
@@ -197,6 +202,13 @@ async function submit() {
         <div class="field">
           <label for="field">Platzgröße</label>
           <Select id="field" v-model="form.fieldSize" :options="fieldOptions" option-label="label" option-value="value" fluid />
+        </div>
+      </fieldset>
+
+      <fieldset class="panel">
+        <legend>Spielfeldskizze</legend>
+        <div class="editor-wrap">
+          <DrillEditor v-model="form.diagram" :field-size="form.fieldSize" />
         </div>
       </fieldset>
 
@@ -381,6 +393,10 @@ label {
   .variant-label {
     width: 100%;
   }
+}
+.editor-wrap {
+  grid-column: 1 / -1;
+  min-width: 0;
 }
 .link-icon {
   color: var(--p-text-muted-color);
