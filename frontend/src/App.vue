@@ -25,6 +25,10 @@ async function logout() {
     </RouterLink>
 
     <nav class="nav">
+      <RouterLink v-if="auth.initialized" to="/wissen" class="nav-link" data-test="nav-wissen">
+        <i class="pi pi-book" aria-hidden="true" />
+        <span class="label">DFB-Wissen</span>
+      </RouterLink>
       <template v-if="auth.isLoggedIn">
         <RouterLink to="/planb" class="nav-link nav-planb" data-test="nav-planb">
           <i class="pi pi-bolt" aria-hidden="true" />

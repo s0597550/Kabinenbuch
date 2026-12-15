@@ -115,6 +115,15 @@ function askDelete() {
             <UserAvatar :name="exercise.ownerName" :url="exercise.ownerAvatarUrl" :size="30" />
             <span>von <strong>{{ exercise.ownerName }}</strong></span>
           </component>
+          <RouterLink
+            v-if="exercise.trainingDialog"
+            :to="`/wissen/dialoge/${exercise.trainingDialog.id}`"
+            class="td-chip"
+            data-test="td-chip"
+          >
+            <i class="pi pi-book" aria-hidden="true" />
+            DFB-Trainingsdialog {{ exercise.trainingDialog.number }}: {{ exercise.trainingDialog.title }}
+          </RouterLink>
           <p v-if="exercise.basedOnId" class="based-on">
             <i class="pi pi-copy" aria-hidden="true" />
             Basiert auf
@@ -241,6 +250,23 @@ h1 {
   text-decoration: none;
 }
 a.owner:hover strong {
+  text-decoration: underline;
+}
+.td-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  margin: 0.6rem 0 0;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--kb-lime-soft);
+  color: var(--kb-accent-text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.td-chip:hover {
   text-decoration: underline;
 }
 .based-on {

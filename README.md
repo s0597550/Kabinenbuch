@@ -35,6 +35,8 @@ Die IP findest du am Mac unter *Systemeinstellungen → WLAN → Details*.
 | Container entfernen (Daten bleiben) | `docker compose down` |
 | Datenbank komplett zurücksetzen | `docker compose down -v` |
 
+**Admins (Bereich „DFB-Wissen“ bearbeiten):** In `docker-compose.yml` bei `ADMIN_USERS` die Benutzernamen eintragen, durch Komma getrennt (z. B. `"demo,batu,alex"`), danach `docker compose up -d --build`. Die Rolle wird beim Start vergeben.
+
 **Demo-Daten:** Beim ersten Start werden Beispiel-Trainer und öffentliche Übungen angelegt.
 Anmeldung für die Vorführung: **demo / demo1234**. Ausschalten: `DEMO_DATA` in `docker-compose.yml` auf `"false"`.
 

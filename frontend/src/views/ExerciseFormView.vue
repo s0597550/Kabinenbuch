@@ -17,6 +17,7 @@ import { errorMessage } from '../api/errors'
 import { validateExercise } from '../utils/exerciseForm'
 import { looksLikeMediaLink } from '../utils/media'
 import { toPayload } from '../utils/diagram'
+import { listDialogs, type TrainingDialog } from '../api/knowledge'
 import DrillEditor from '../components/DrillEditor.vue'
 import { AGE_GROUP_LABELS, FIELD_SIZE_LABELS, MATERIAL_LABELS, TOPIC_LABELS, toOptions } from '../utils/labels'
 
@@ -53,11 +54,17 @@ const form = reactive<ExerciseInput>({
   variants: [],
   mediaLinks: [],
   diagram: null,
+  trainingDialogId: null,
 })
+
+/** DFB-Trainingsdialoge zur Auswahl – fehlen sie, bleibt das Feld einfach leer */
+const dialogs = ref<TrainingDialog[]>([])
+const dialogOptions = computed(() => dialogs.value.map((d) => ({ label: `Nr. ${d.number}: ${d.title}`, value: d.id })))
 
 onMounted(async () => {
   try {
     folders.value = await listFolders()
+    listDialogs().then((list) => (dialogs.value = list)).catch(() => (dialogs.value = []))
     if (editId.value !== null) {
       const ex = await getExercise(editId.value)
       Object.assign(form, {
@@ -74,6 +81,7 @@ onMounted(async () => {
         variants: ex.variants.map((v) => ({ ...v })),
         mediaLinks: ex.mediaLinks.map((l) => l.url),
         diagram: ex.diagram,
+        trainingDialogId: ex.trainingDialog?.id ?? null,
       })
     } else if (!form.folderId && folders.value.length) {
       form.folderId = folders.value[0].id
@@ -174,6 +182,22 @@ async function submit() {
         <div class="field">
           <label for="duration">Dauer (Minuten)</label>
           <InputNumber id="duration" v-model="form.durationMinutes" :min="1" :max="240" show-buttons fluid />
+        </div>
+        <div class="field full">
+          <label for="dialog">Passt zu DFB-Trainingsdialog <span class="optional">(optional)</span></label>
+          <Select
+            id="dialog"
+            v-model="form.trainingDialogId"
+            :options="dialogOptions"
+            option-label="label"
+            option-value="value"
+            placeholder="Keiner"
+            show-clear
+            filter
+            filter-placeholder="Suchen …"
+            data-test="dialog-select"
+            fluid
+          />
         </div>
         <div class="field full">
           <label for="description">Ablauf / Beschreibung</label>
@@ -301,6 +325,10 @@ async function submit() {
 </template>
 
 <style scoped>
+.optional {
+  font-weight: 400;
+  color: var(--kb-text-faint);
+}
 h1 {
   font-size: clamp(2.1rem, 5vw, 2.9rem);
   margin: 1.5rem 0 1rem;

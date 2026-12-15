@@ -61,6 +61,15 @@ export interface ExerciseInput {
   mediaLinks: string[]
   /** Spielfeldskizze aus dem Übungsersteller; null = keine Skizze */
   diagram: Diagram | null
+  /** Optional: passender DFB-Trainingsdialog */
+  trainingDialogId?: number | null
+}
+
+/** Kurzinfo zum zugeordneten DFB-Trainingsdialog */
+export interface DialogRef {
+  id: number
+  number: number
+  title: string
 }
 
 export interface Exercise extends Omit<ExerciseInput, 'mediaLinks'> {
@@ -68,6 +77,7 @@ export interface Exercise extends Omit<ExerciseInput, 'mediaLinks'> {
   mediaLinks: MediaLink[]
   folderName: string
   visibility: Visibility
+  trainingDialog?: DialogRef | null
   ownerId?: number
   ownerName: string
   ownerAvatarUrl?: string | null

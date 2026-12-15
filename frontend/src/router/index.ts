@@ -63,6 +63,16 @@ const router = createRouter({
       meta: { requiresAuth: true },
     },
     {
+      path: '/wissen',
+      name: 'knowledge',
+      component: () => import('../views/KnowledgeView.vue'),
+    },
+    {
+      path: '/wissen/dialoge/:id(\\d+)',
+      name: 'training-dialog',
+      component: () => import('../views/TrainingDialogView.vue'),
+    },
+    {
       path: '/einstellungen',
       name: 'settings',
       component: () => import('../views/SettingsView.vue'),

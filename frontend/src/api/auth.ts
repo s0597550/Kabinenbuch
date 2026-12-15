@@ -6,6 +6,8 @@ export interface User {
   displayName: string
   /** Adresse des Profilbilds oder null */
   avatarUrl?: string | null
+  /** darf den Bereich „DFB-Wissen“ bearbeiten */
+  admin?: boolean
 }
 
 export interface RegisterData {
