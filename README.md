@@ -12,8 +12,11 @@ Hüsnü Batuhan Zeybekoglu (s0597550) · Alexander Kroll (s0583048)
 Voraussetzung: **Docker Desktop** läuft.
 
 ```bash
-docker compose up --build
+docker compose up -d --build
 ```
+
+Die Anwendung läuft danach **im Hintergrund** – das Terminal kann geschlossen werden.
+Solange Docker Desktop läuft, startet sie automatisch mit (auch nach einem Neustart des Laptops).
 
 | Was | Adresse |
 |---|---|
@@ -24,8 +27,16 @@ docker compose up --build
 **Auf dem Handy testen:** Handy im selben WLAN, dann `http://<IP-des-Laptops>:8080` öffnen.
 Die IP findest du am Mac unter *Systemeinstellungen → WLAN → Details*.
 
-Beenden: `Strg + C`, danach `docker compose down`.
-Datenbank komplett zurücksetzen: `docker compose down -v`.
+| Was | Befehl |
+|---|---|
+| Neue Version holen und starten | `git pull && docker compose up -d --build` |
+| Anhalten | `docker compose stop` |
+| Logs ansehen | `docker compose logs -f backend` |
+| Container entfernen (Daten bleiben) | `docker compose down` |
+| Datenbank komplett zurücksetzen | `docker compose down -v` |
+
+**Demo-Daten:** Beim ersten Start werden Beispiel-Trainer und öffentliche Übungen angelegt.
+Anmeldung für die Vorführung: **demo / demo1234**. Ausschalten: `DEMO_DATA` in `docker-compose.yml` auf `"false"`.
 
 ---
 

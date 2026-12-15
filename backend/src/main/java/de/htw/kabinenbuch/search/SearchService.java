@@ -1,5 +1,6 @@
 package de.htw.kabinenbuch.search;
 
+import de.htw.kabinenbuch.diagram.DiagramValidator;
 import de.htw.kabinenbuch.library.AgeGroup;
 import de.htw.kabinenbuch.library.Exercise;
 import de.htw.kabinenbuch.library.FieldSize;
@@ -27,6 +28,9 @@ public class SearchService {
     @Inject
     EntityManager em;
 
+    @Inject
+    DiagramValidator diagrams;
+
     public DiscoverPage discover(DiscoverFilter filter, int page, int size) {
         Map<String, Object> params = new HashMap<>();
         String where = buildWhere(filter, params);
@@ -47,9 +51,19 @@ public class SearchService {
                 .setMaxResults(size)
                 .getResultList()
                 .stream()
-                .map(PublicExerciseDto::from)
+                .map(e -> PublicExerciseDto.from(e, diagrams.fromJson(e.diagramJson)))
                 .toList();
         return new DiscoverPage(items, total, page, size);
+    }
+
+    /** Zahlen für die Startseite: öffentliche Übungen und wie viele Trainer etwas geteilt haben. */
+    public CommunityStats stats() {
+        Object[] row = em.createQuery(
+                        "select count(e), count(distinct e.owner) from Exercise e join e.folder f"
+                                + " where e.visibility = :public or f.visibility = :public", Object[].class)
+                .setParameter("public", Visibility.PUBLIC)
+                .getSingleResult();
+        return new CommunityStats(((Number) row[0]).longValue(), ((Number) row[1]).longValue());
     }
 
     private static String buildWhere(DiscoverFilter filter, Map<String, Object> params) {

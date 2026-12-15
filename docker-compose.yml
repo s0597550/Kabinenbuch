@@ -1,10 +1,13 @@
-# Startet die komplette Anwendung mit einem Befehl:
-#   docker compose up --build
+# Startet die komplette Anwendung im Hintergrund (das Terminal kann danach geschlossen werden):
+#   docker compose up -d --build
 # Danach im Browser: http://localhost:8080
+# Dank "restart: unless-stopped" startet sie automatisch wieder, sobald Docker Desktop läuft –
+# auch nach einem Neustart des Laptops. Anhalten: docker compose stop
 services:
 
   db:
     image: postgres:17-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_DB: kabinenbuch
       POSTGRES_USER: kabinenbuch
@@ -19,6 +22,7 @@ services:
 
   backend:
     build: ./backend
+    restart: unless-stopped
     environment:
       DB_URL: jdbc:postgresql://db:5432/kabinenbuch
       DB_USER: kabinenbuch
@@ -26,6 +30,8 @@ services:
       # Schlüssel für das Login-Cookie. Für den lokalen Betrieb genügt dieser Wert;
       # auf einem echten Server unbedingt durch einen eigenen, geheimen Wert ersetzen.
       SESSION_KEY: lokal-nur-fuer-entwicklung-kabinenbuch-2026
+      # Beispiel-Trainer und -Übungen für die Präsentation (Anmeldung: demo / demo1234)
+      DEMO_DATA: "true"
     depends_on:
       db:
         condition: service_healthy
@@ -34,6 +40,7 @@ services:
 
   frontend:
     build: ./frontend
+    restart: unless-stopped
     depends_on:
       - backend
     ports:

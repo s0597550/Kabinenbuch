@@ -142,7 +142,7 @@ async function logout() {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  max-width: 72rem;
+  max-width: 80rem;
   margin: 0 auto;
   padding: 1.5rem 1rem 2rem;
   border-top: 1px solid var(--kb-border);

@@ -43,4 +43,11 @@ public class DiscoverResource {
         boolean popular = "beliebt".equals(sort);
         return searchService.discover(new DiscoverFilter(text, topic, ageGroup, players, field, popular), page, size);
     }
+
+    @GET
+    @Path("/stats")
+    @Operation(summary = "Kennzahlen für die Startseite: öffentliche Übungen und teilende Trainer")
+    public CommunityStats stats() {
+        return searchService.stats();
+    }
 }
