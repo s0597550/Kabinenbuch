@@ -68,7 +68,9 @@ export interface Exercise extends Omit<ExerciseInput, 'mediaLinks'> {
   mediaLinks: MediaLink[]
   folderName: string
   visibility: Visibility
+  ownerId?: number
   ownerName: string
+  ownerAvatarUrl?: string | null
   own: boolean
   likeCount: number
   dislikeCount: number

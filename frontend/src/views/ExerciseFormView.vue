@@ -323,8 +323,8 @@ h1 {
   gap: 0.75rem 1rem;
   margin: 0;
   padding: 1rem 1.1rem 1.2rem;
-  background: var(--p-surface-0);
-  border: 1px solid var(--p-surface-200);
+  background: var(--kb-card);
+  border: 1px solid var(--kb-border);
   border-radius: 12px;
 }
 legend {
@@ -382,7 +382,7 @@ label {
   gap: 0.5rem;
   padding: 0.75rem;
   border-left: 3px solid var(--p-primary-400);
-  background: var(--p-surface-50);
+  background: var(--kb-surface);
   border-radius: 0 8px 8px 0;
 }
 .variant-label {

@@ -48,9 +48,9 @@ async function toggle(value: boolean) {
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.75rem 0.35rem 0.4rem;
-  border: 1px solid var(--p-surface-200);
+  border: 1px solid var(--kb-border);
   border-radius: 999px;
-  background: var(--p-surface-0);
+  background: var(--kb-card);
   cursor: pointer;
   font-weight: 600;
   font-size: 0.9rem;
@@ -58,6 +58,6 @@ async function toggle(value: boolean) {
 }
 .visibility.public {
   border-color: var(--p-primary-300);
-  color: var(--p-primary-700);
+  color: var(--kb-accent-text);
 }
 </style>

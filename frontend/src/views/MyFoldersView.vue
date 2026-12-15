@@ -167,8 +167,8 @@ h1 {
 }
 .folder-card {
   position: relative;
-  background: var(--p-surface-0);
-  border: 1px solid var(--p-surface-200);
+  background: var(--kb-card);
+  border: 1px solid var(--kb-border);
   border-radius: 12px;
   transition: box-shadow 0.15s, border-color 0.15s;
 }
@@ -189,7 +189,7 @@ h1 {
   padding-right: 4.5rem;
 }
 .folder-title i {
-  color: var(--p-primary-600);
+  color: var(--kb-accent-text);
   font-size: 1.2rem;
 }
 .folder-title h2 {
@@ -219,13 +219,13 @@ h1 {
 .empty {
   text-align: center;
   padding: 3rem 1rem;
-  background: var(--p-surface-0);
-  border: 1px dashed var(--p-surface-300);
+  background: var(--kb-card);
+  border: 1px dashed var(--kb-border);
   border-radius: 12px;
 }
 .empty i {
   font-size: 2.5rem;
-  color: var(--p-primary-500);
+  color: var(--kb-accent-text);
 }
 .empty p {
   color: var(--p-text-muted-color);

@@ -75,7 +75,7 @@ figcaption a {
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--p-surface-200);
+  border: 1px solid var(--kb-border);
   border-radius: 10px;
   color: inherit;
   text-decoration: none;

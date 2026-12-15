@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import DrillEditor from './DrillEditor.vue'
 import PitchMarkings from './PitchMarkings.vue'
+import UserAvatar from './UserAvatar.vue'
 import type { PublicExercise } from '../api/discover'
 import { AGE_GROUP_LABELS, FIELD_SIZE_LABELS, TOPIC_LABELS, playersLabel } from '../utils/labels'
 
@@ -11,7 +12,12 @@ const props = defineProps<{ exercise: PublicExercise }>()
 
 const hasPreview = computed(() => Boolean(props.exercise.diagram?.elements?.length))
 const ageShort = computed(() => AGE_GROUP_LABELS[props.exercise.ageGroup].replace(/ \(.*\)$/, ''))
-const initial = computed(() => props.exercise.ownerName.replace(/^Coach\s+/i, '').charAt(0).toUpperCase())
+const router = useRouter()
+
+/** Die ganze Karte ist ein Link zur Übung – der Name führt (ohne verschachtelten Link) zur Trainerseite. */
+function openCoach() {
+  if (props.exercise.ownerId) router.push(`/trainer/${props.exercise.ownerId}`)
+}
 </script>
 
 <template>
@@ -38,7 +44,18 @@ const initial = computed(() => props.exercise.ownerName.replace(/^Coach\s+/i, ''
     </div>
 
     <div class="foot">
-      <span class="owner"><span class="avatar" aria-hidden="true">{{ initial }}</span>{{ exercise.ownerName }}</span>
+      <span
+        class="owner"
+        :role="exercise.ownerId ? 'link' : undefined"
+        :tabindex="exercise.ownerId ? 0 : undefined"
+        :title="exercise.ownerId ? `Profil von ${exercise.ownerName}` : undefined"
+        data-test="owner"
+        @click.prevent.stop="openCoach"
+        @keydown.enter.prevent.stop="openCoach"
+      >
+        <UserAvatar :name="exercise.ownerName" :url="exercise.ownerAvatarUrl" :size="26" />
+        <span class="owner-name">{{ exercise.ownerName }}</span>
+      </span>
       <span v-if="exercise.variantCount" class="variants">
         +{{ exercise.variantCount }} {{ exercise.variantCount === 1 ? 'Variante' : 'Varianten' }}
       </span>
@@ -61,7 +78,7 @@ const initial = computed(() => props.exercise.ownerName.replace(/^Coach\s+/i, ''
 }
 .card:hover {
   transform: translateY(-3px);
-  border-color: var(--kb-ink);
+  border-color: var(--kb-heading);
   box-shadow: 0 10px 24px rgb(0 0 0 / 0.08);
 }
 .preview {
@@ -116,7 +133,7 @@ h3 {
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.45;
-  color: #52525b;
+  color: var(--kb-text-soft);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -141,7 +158,7 @@ h3 {
   padding: 0.7rem 1rem;
   border-top: 1px solid var(--kb-border);
   font-size: 0.85rem;
-  color: #52525b;
+  color: var(--kb-text-soft);
 }
 .owner {
   display: inline-flex;
@@ -150,17 +167,16 @@ h3 {
   min-width: 0;
   font-weight: 600;
 }
-.avatar {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: 999px;
-  background: var(--kb-ink);
-  color: var(--kb-lime);
-  font-size: 0.75rem;
-  font-weight: 800;
+.owner[role='link'] {
+  cursor: pointer;
+}
+.owner[role='link']:hover .owner-name {
+  text-decoration: underline;
+}
+.owner-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .variants {
   color: var(--kb-accent-text);

@@ -382,8 +382,9 @@ onMounted(async () => {
   margin-top: 0.3rem;
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
-  background: var(--kb-lime-soft);
-  color: var(--kb-accent-text);
+  /* die Vorschau-Karte ist immer weiß – daher feste Farben statt Theme-Variablen */
+  background: #f2fcd2;
+  color: #557008;
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -411,7 +412,7 @@ onMounted(async () => {
   font-style: italic;
   font-weight: 800;
   font-size: 2.6rem;
-  color: #ececea;
+  color: var(--kb-step-number);
 }
 .step > i {
   display: grid;
@@ -429,7 +430,7 @@ onMounted(async () => {
 }
 .step p {
   margin: 0;
-  color: #52525b;
+  color: var(--kb-text-soft);
   line-height: 1.5;
 }
 .quick-tile {
@@ -440,12 +441,12 @@ onMounted(async () => {
   background: var(--kb-card);
   border: 1px solid var(--kb-border);
   border-radius: 18px;
-  color: var(--kb-ink);
+  color: var(--kb-heading);
   text-decoration: none;
   transition: border-color 0.15s, transform 0.15s;
 }
 .quick-tile:hover {
-  border-color: var(--kb-ink);
+  border-color: var(--kb-heading);
   transform: translateY(-2px);
 }
 .quick-tile > i:first-child {
@@ -461,10 +462,13 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   font-size: 0.85rem;
-  color: #52525b;
+  color: var(--kb-text-soft);
 }
 .quick-tile strong {
   font-size: 1rem;
+  color: var(--kb-heading);
+}
+.lime-tile strong {
   color: var(--kb-ink);
 }
 .quick-tile .go {
@@ -508,7 +512,7 @@ onMounted(async () => {
   border-radius: 999px;
   border: 1px solid var(--kb-border);
   background: var(--kb-card);
-  color: #3f3f46;
+  color: var(--kb-text-soft);
   font: inherit;
   font-size: 0.88rem;
   font-weight: 600;
@@ -516,7 +520,7 @@ onMounted(async () => {
   transition: background 0.15s, border-color 0.15s;
 }
 .chip:hover {
-  border-color: var(--kb-ink);
+  border-color: var(--kb-heading);
 }
 .chip.active {
   background: var(--kb-ink);
@@ -554,7 +558,7 @@ onMounted(async () => {
   gap: 0.35rem;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #52525b;
+  color: var(--kb-text-soft);
 }
 .search {
   position: relative;
@@ -584,13 +588,13 @@ onMounted(async () => {
   text-align: center;
   padding: 3rem 1rem;
   background: var(--kb-card);
-  border: 1px dashed #d4d4d0;
+  border: 1px dashed var(--kb-border);
   border-radius: 20px;
   color: var(--p-text-muted-color);
 }
 .empty i {
   font-size: 2rem;
-  color: var(--kb-ink);
+  color: var(--kb-heading);
 }
 .more {
   display: flex;
@@ -638,5 +642,19 @@ onMounted(async () => {
     flex-direction: column;
     align-items: stretch;
   }
+}
+</style>
+
+<style>
+/* Dunkelmodus der Startseite (nicht „scoped“, weil die Klasse am <html>-Element hängt) */
+.kb-dark .hero {
+  border: 1px solid #2c2c31;
+}
+.kb-dark .discover .chip.active {
+  border-color: var(--kb-lime);
+}
+.kb-dark .steps .step > i,
+.kb-dark .quick .quick-tile:not(.lime-tile) > i:first-child {
+  background: rgb(198 244 50 / 0.12);
 }
 </style>

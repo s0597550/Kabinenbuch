@@ -12,6 +12,7 @@ import DrillEditor from '../components/DrillEditor.vue'
 import VisibilitySwitch from '../components/VisibilitySwitch.vue'
 import RatingButtons from '../components/RatingButtons.vue'
 import CopyDialog from '../components/CopyDialog.vue'
+import UserAvatar from '../components/UserAvatar.vue'
 import { useAuthStore } from '../stores/auth'
 import { deleteExercise, getExercise, setExerciseVisibility, type Exercise, type Visibility } from '../api/library'
 import { errorMessage } from '../api/errors'
@@ -104,7 +105,16 @@ function askDelete() {
         <div>
           <h1>{{ exercise.title }}</h1>
           <ExerciseFacts v-bind="exercise" />
-          <p v-if="!exercise.own" class="owner">von {{ exercise.ownerName }}</p>
+          <component
+            :is="exercise.ownerId ? RouterLink : 'p'"
+            v-if="!exercise.own"
+            :to="exercise.ownerId ? `/trainer/${exercise.ownerId}` : undefined"
+            class="owner"
+            data-test="owner-link"
+          >
+            <UserAvatar :name="exercise.ownerName" :url="exercise.ownerAvatarUrl" :size="30" />
+            <span>von <strong>{{ exercise.ownerName }}</strong></span>
+          </component>
           <p v-if="exercise.basedOnId" class="based-on">
             <i class="pi pi-copy" aria-hidden="true" />
             Basiert auf
@@ -206,7 +216,7 @@ function askDelete() {
   align-items: center;
   gap: 0.35rem;
   margin-top: 1.25rem;
-  color: var(--p-primary-700);
+  color: var(--kb-accent-text);
   text-decoration: none;
   font-weight: 500;
 }
@@ -223,8 +233,15 @@ h1 {
   margin: 0 0 0.5rem;
 }
 .owner {
-  margin: 0.4rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
   color: var(--p-text-muted-color);
+  text-decoration: none;
+}
+a.owner:hover strong {
+  text-decoration: underline;
 }
 .based-on {
   margin: 0.35rem 0 0;
@@ -238,8 +255,8 @@ h1 {
   gap: 0.75rem;
   margin: -0.25rem 0 1.25rem;
   padding: 0.75rem 1rem;
-  background: var(--p-surface-0);
-  border: 1px solid var(--p-surface-200);
+  background: var(--kb-card);
+  border: 1px solid var(--kb-border);
   border-radius: 12px;
 }
 .stats {
@@ -277,8 +294,8 @@ h1 {
   gap: 1rem;
 }
 .panel {
-  background: var(--p-surface-0);
-  border: 1px solid var(--p-surface-200);
+  background: var(--kb-card);
+  border: 1px solid var(--kb-border);
   border-radius: 12px;
   padding: 1rem 1.1rem;
 }

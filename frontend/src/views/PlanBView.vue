@@ -175,8 +175,8 @@ async function search() {
   flex-direction: column;
   gap: 1rem;
   padding: 1.25rem;
-  background: var(--p-surface-0);
-  border: 1px solid var(--p-surface-200);
+  background: var(--kb-card);
+  border: 1px solid var(--kb-border);
   border-radius: 14px;
   max-width: 40rem;
 }
@@ -228,7 +228,7 @@ async function search() {
   flex-direction: column;
   gap: 0.5rem;
   padding-left: 0.75rem;
-  border-left: 3px solid var(--p-surface-200);
+  border-left: 3px solid var(--kb-border);
 }
 .materials > button {
   align-self: flex-start;
@@ -270,8 +270,8 @@ async function search() {
   flex-direction: column;
   gap: 0.55rem;
   padding: 1rem;
-  background: var(--p-surface-0);
-  border: 1px solid var(--p-surface-200);
+  background: var(--kb-card);
+  border: 1px solid var(--kb-border);
   border-left: 4px solid var(--p-primary-500);
   border-radius: 12px;
   color: inherit;
@@ -299,7 +299,7 @@ async function search() {
 }
 .variant-box {
   padding: 0.55rem 0.75rem;
-  background: #fffbeb;
+  background: var(--kb-warn-soft);
   border-radius: 8px;
   font-size: 0.95rem;
 }
@@ -311,18 +311,18 @@ async function search() {
   color: var(--p-text-muted-color);
 }
 .own {
-  color: var(--p-primary-700);
+  color: var(--kb-accent-text);
 }
 .empty {
   text-align: center;
   padding: 2rem 1rem;
-  background: var(--p-surface-0);
-  border: 1px dashed var(--p-surface-300);
+  background: var(--kb-card);
+  border: 1px dashed var(--kb-border);
   border-radius: 12px;
   color: var(--p-text-muted-color);
 }
 .empty i {
   font-size: 1.8rem;
-  color: var(--p-primary-500);
+  color: var(--kb-accent-text);
 }
 </style>

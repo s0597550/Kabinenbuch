@@ -14,6 +14,7 @@ import '@fontsource/barlow-condensed/800-italic.css'
 import App from './App.vue'
 import router from './router'
 import './style.css'
+import { DARK_CLASS, initTheme } from './utils/theme'
 
 // Markenfarben aus dem Logo: Lime (#C6F432) auf Schwarz (#0A0A0A).
 // Helle Stufen = leuchtendes Lime für Flächen, dunkle Stufen = Oliv für gut lesbaren Text auf Weiß.
@@ -63,9 +64,26 @@ const KabinenbuchTheme = definePreset(Aura, {
           focusColor: '#0a0a0a',
         },
       },
+      dark: {
+        primary: {
+          color: '{lime.400}',
+          contrastColor: '#0a0a0a',
+          hoverColor: '{lime.300}',
+          activeColor: '{lime.200}',
+        },
+        highlight: {
+          background: 'rgba(198, 244, 50, 0.16)',
+          focusBackground: 'rgba(198, 244, 50, 0.24)',
+          color: '#f4f4f5',
+          focusColor: '#ffffff',
+        },
+      },
     },
   },
 })
+
+// Hell/Dunkel vor dem ersten Zeichnen setzen, damit nichts aufblitzt
+initTheme()
 
 const app = createApp(App)
 
@@ -74,7 +92,7 @@ app.use(router)
 app.use(PrimeVue, {
   theme: {
     preset: KabinenbuchTheme,
-    options: { darkModeSelector: false },
+    options: { darkModeSelector: `.${DARK_CLASS}` },
   },
 })
 

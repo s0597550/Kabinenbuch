@@ -5,6 +5,7 @@ import Toast from 'primevue/toast'
 import ConfirmDialog from 'primevue/confirmdialog'
 import BackendStatus from './components/BackendStatus.vue'
 import AppLogo from './components/AppLogo.vue'
+import UserAvatar from './components/UserAvatar.vue'
 import { useAuthStore } from './stores/auth'
 
 const auth = useAuthStore()
@@ -33,10 +34,11 @@ async function logout() {
           <i class="pi pi-folder" aria-hidden="true" />
           <span class="label">Meine Ordner</span>
         </RouterLink>
-        <span class="user" data-test="user-name">
-          <i class="pi pi-user" aria-hidden="true" />
+        <RouterLink to="/einstellungen" class="nav-link user" data-test="user-name" title="Profil und Einstellungen">
+          <UserAvatar :name="auth.user?.displayName ?? ''" :url="auth.user?.avatarUrl" :size="26" />
           <span class="label">{{ auth.user?.displayName }}</span>
-        </span>
+          <i class="pi pi-cog settings-icon" aria-hidden="true" />
+        </RouterLink>
         <Button
           label="Abmelden"
           icon="pi pi-sign-out"
@@ -115,8 +117,20 @@ async function logout() {
   color: #fff;
 }
 .user {
-  color: #a1a1aa;
+  padding: 0.3rem 0.75rem 0.3rem 0.35rem;
+  color: #d4d4d8;
   font-weight: 500;
+}
+.user :deep(.initial) {
+  background: #27272a;
+}
+.settings-icon {
+  font-size: 0.85rem;
+  color: #71717a;
+}
+.user:hover .settings-icon,
+.user.router-link-active .settings-icon {
+  color: var(--kb-lime);
 }
 .nav-planb {
   color: var(--kb-lime);
@@ -147,7 +161,7 @@ async function logout() {
   padding: 1.5rem 1rem 2rem;
   border-top: 1px solid var(--kb-border);
   font-size: 0.82rem;
-  color: #71717a;
+  color: var(--kb-text-faint);
 }
 .footer-brand {
   display: inline-flex;
@@ -168,8 +182,12 @@ async function logout() {
   .logo-icon {
     display: inline-flex;
   }
-  .label {
+  .label,
+  .settings-icon {
     display: none;
+  }
+  .user {
+    padding: 0.3rem;
   }
   .nav-button :deep(.p-button-label) {
     display: none;

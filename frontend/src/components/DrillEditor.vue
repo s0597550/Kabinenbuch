@@ -336,9 +336,9 @@ const v2 = (el: DiagramElement) => toView(el.x2 ?? el.x, el.y2 ?? el.y)
   justify-content: center;
   width: 2.6rem;
   height: 2.6rem;
-  border: 1px solid var(--p-surface-300);
+  border: 1px solid var(--kb-border);
   border-radius: 8px;
-  background: var(--p-surface-0);
+  background: var(--kb-card);
   cursor: pointer;
 }
 .tool.active {

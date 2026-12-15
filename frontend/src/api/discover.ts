@@ -16,7 +16,9 @@ export interface PublicExercise {
   variantCount: number
   hasVideo: boolean
   hasDiagram: boolean
+  ownerId?: number
   ownerName: string
+  ownerAvatarUrl?: string | null
   likeCount: number
   dislikeCount: number
   copyCount: number

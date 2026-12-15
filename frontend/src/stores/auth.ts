@@ -32,10 +32,15 @@ export const useAuthStore = defineStore('auth', () => {
     await login(data.username, data.password)
   }
 
+  /** Nach Änderungen im Profil (Name, Bild) die Anzeige aktualisieren. */
+  async function refresh() {
+    user.value = await authApi.fetchMe()
+  }
+
   async function logout() {
     await authApi.logout()
     user.value = null
   }
 
-  return { user, initialized, isLoggedIn, init, login, register, logout }
+  return { user, initialized, isLoggedIn, init, login, register, refresh, logout }
 })

@@ -112,7 +112,7 @@ onMounted(async () => {
   align-items: center;
   gap: 0.35rem;
   margin-top: 1.25rem;
-  color: var(--p-primary-700);
+  color: var(--kb-accent-text);
   text-decoration: none;
   font-weight: 500;
 }
@@ -132,7 +132,7 @@ h1 {
   margin: 0;
 }
 h1 i {
-  color: var(--p-primary-600);
+  color: var(--kb-accent-text);
 }
 .subtitle {
   margin: 0.25rem 0 0;
@@ -147,7 +147,7 @@ h1 i {
 .public-hint {
   margin: 0.35rem 0 0;
   font-size: 0.88rem;
-  color: var(--p-primary-700);
+  color: var(--kb-accent-text);
 }
 .exercise-list {
   list-style: none;
@@ -160,8 +160,8 @@ h1 i {
 .exercise-item {
   display: block;
   padding: 0.9rem 1rem;
-  background: var(--p-surface-0);
-  border: 1px solid var(--p-surface-200);
+  background: var(--kb-card);
+  border: 1px solid var(--kb-border);
   border-radius: 12px;
   color: inherit;
   text-decoration: none;
@@ -182,24 +182,24 @@ h1 i {
 }
 .public-icon {
   font-size: 0.85rem;
-  color: var(--p-primary-600);
+  color: var(--kb-accent-text);
   margin-left: 0.25rem;
 }
 .variant-badge {
   font-size: 0.8rem;
-  color: var(--p-primary-700);
+  color: var(--kb-accent-text);
   white-space: nowrap;
 }
 .empty {
   text-align: center;
   padding: 3rem 1rem;
-  background: var(--p-surface-0);
-  border: 1px dashed var(--p-surface-300);
+  background: var(--kb-card);
+  border: 1px dashed var(--kb-border);
   border-radius: 12px;
   color: var(--p-text-muted-color);
 }
 .empty i {
   font-size: 2.2rem;
-  color: var(--p-primary-500);
+  color: var(--kb-accent-text);
 }
 </style>

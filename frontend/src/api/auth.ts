@@ -4,6 +4,8 @@ export interface User {
   id: number
   username: string
   displayName: string
+  /** Adresse des Profilbilds oder null */
+  avatarUrl?: string | null
 }
 
 export interface RegisterData {

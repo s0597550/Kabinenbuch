@@ -62,6 +62,17 @@ const router = createRouter({
       component: () => import('../views/PlanBView.vue'),
       meta: { requiresAuth: true },
     },
+    {
+      path: '/einstellungen',
+      name: 'settings',
+      component: () => import('../views/SettingsView.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/trainer/:id(\\d+)',
+      name: 'coach',
+      component: () => import('../views/CoachView.vue'),
+    },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })

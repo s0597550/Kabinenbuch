@@ -16,6 +16,29 @@
   --kb-border: #e4e4df;
   --kb-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --kb-radius: 16px;
+  /* Schriftfarben (im Dunkelmodus hell) */
+  --kb-text: #18181b;
+  --kb-heading: #0a0a0a;
+  --kb-text-soft: #52525b;
+  --kb-text-faint: #71717a;
+  --kb-step-number: #ececea;
+  --kb-warn-soft: #fffbeb;
+}
+
+/* ---------- Dunkelmodus ---------- */
+.kb-dark {
+  --kb-lime-soft: rgb(198 244 50 / 0.14);
+  /* auf dunklem Grund ist Lime selbst gut lesbar */
+  --kb-accent-text: #c6f432;
+  --kb-surface: #0f0f10;
+  --kb-card: #18181b;
+  --kb-border: #2c2c31;
+  --kb-text: #e4e4e7;
+  --kb-heading: #fafafa;
+  --kb-text-soft: #a1a1aa;
+  --kb-text-faint: #8b8b94;
+  --kb-step-number: #26262b;
+  --kb-warn-soft: rgb(245 158 11 / 0.12);
 }
 
 html,
@@ -23,7 +46,7 @@ body {
   margin: 0;
   font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background: var(--kb-surface);
-  color: #18181b;
+  color: var(--kb-text);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -36,7 +59,7 @@ h1,
   text-transform: uppercase;
   letter-spacing: 0.01em;
   line-height: 1;
-  color: var(--kb-ink);
+  color: var(--kb-heading);
 }
 
 a {
@@ -65,11 +88,21 @@ a.p-button {
 /* Lime ist als Schrift auf Weiß nicht lesbar: Text- und Umriss-Buttons in der Hauptfarbe schwarz darstellen */
 .p-button.p-button-text:not(.p-button-secondary):not(.p-button-danger):not(.p-button-contrast):not(.p-button-success),
 .p-button.p-button-outlined:not(.p-button-secondary):not(.p-button-danger):not(.p-button-contrast):not(.p-button-success) {
-  color: var(--kb-ink);
+  color: var(--kb-heading);
 }
 .p-button.p-button-outlined:not(.p-button-secondary):not(.p-button-danger):not(.p-button-contrast):not(.p-button-success) {
   border-color: #a1a1aa;
 }
 .p-button.p-button-outlined:not(.p-button-secondary):not(.p-button-danger):hover {
   background: var(--kb-lime-soft);
+}
+
+/* Karten von PrimeVue im Dunkelmodus an die eigenen Flächen angleichen */
+.kb-dark .p-card {
+  background: var(--kb-card);
+}
+
+/* Kopfleiste im Dunkelmodus vom (fast schwarzen) Hintergrund abheben */
+.kb-dark header.topbar {
+  border-bottom: 1px solid #222226;
 }
