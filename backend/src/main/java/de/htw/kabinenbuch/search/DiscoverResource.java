@@ -41,7 +41,7 @@ public class DiscoverResource {
             @QueryParam("page") @DefaultValue("0") @Min(0) int page,
             @QueryParam("size") @DefaultValue("20") @Min(1) @Max(50) int size) {
         boolean popular = "beliebt".equals(sort);
-        return searchService.discover(new DiscoverFilter(text, topic, ageGroup, players, field, popular), page, size);
+        return searchService.discover(new DiscoverFilter(text, topic, ageGroup, players, field, popular, null), page, size);
     }
 
     @GET

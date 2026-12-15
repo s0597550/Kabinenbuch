@@ -75,6 +75,10 @@ public class SearchService {
             conditions.add("lower(e.title) like :text");
             params.put("text", "%" + filter.text().trim().toLowerCase(Locale.ROOT) + "%");
         }
+        if (filter.ownerId() != null) {
+            conditions.add("e.owner.id = :ownerId");
+            params.put("ownerId", filter.ownerId());
+        }
         if (filter.topic() != null) {
             conditions.add("e.topic = :topic");
             params.put("topic", filter.topic());

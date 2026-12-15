@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Profilangaben, die andere Trainer auf der Profilseite sehen -->
+    <changeSet id="005-profile-fields" author="gruppe13">
+        <addColumn tableName="app_user">
+            <column name="club" type="VARCHAR(80)"/>
+            <column name="coaching" type="VARCHAR(120)"/>
+            <column name="bio" type="VARCHAR(500)"/>
+            <!-- Zeitstempel des Profilbilds (für die Bild-Adresse); null = kein Bild -->
+            <column name="avatar_version" type="BIGINT"/>
+        </addColumn>
+    </changeSet>
+
+    <!-- Profilbild in eigener Tabelle, damit es nicht bei jedem Login mitgeladen wird -->
+    <changeSet id="005-create-user-avatar" author="gruppe13">
+        <createTable tableName="user_avatar">
+            <column name="user_id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false" foreignKeyName="fk_avatar_user"
+                             referencedTableName="app_user" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+            <column name="content_type" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="data" type="BYTEA">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

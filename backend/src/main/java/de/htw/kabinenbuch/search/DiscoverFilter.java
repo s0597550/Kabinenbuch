@@ -11,6 +11,7 @@ import de.htw.kabinenbuch.library.Topic;
  * @param players Spielerzahl, die passen muss – direkt oder über eine Variante
  * @param field   verfügbarer Platz; gefunden werden Übungen, die höchstens so viel Platz brauchen
  * @param popular true = nach Beliebtheit sortieren, sonst die neuesten zuerst
+ * @param ownerId nur Übungen dieses Trainers (für die Profilseite)
  */
 public record DiscoverFilter(
         String text,
@@ -18,6 +19,12 @@ public record DiscoverFilter(
         AgeGroup ageGroup,
         Integer players,
         FieldSize field,
-        boolean popular
+        boolean popular,
+        Long ownerId
 ) {
+
+    /** Alle öffentlichen Übungen eines Trainers, neueste zuerst. */
+    public static DiscoverFilter byOwner(Long ownerId) {
+        return new DiscoverFilter(null, null, null, null, null, false, ownerId);
+    }
 }

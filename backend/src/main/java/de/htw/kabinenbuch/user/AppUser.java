@@ -47,4 +47,25 @@ public class AppUser extends PanacheEntityBase {
 
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     public OffsetDateTime createdAt;
+
+    /** Verein oder Ort, z. B. „Tennis Borussia Berlin“. */
+    @Column(length = 80)
+    public String club;
+
+    /** Wen man trainiert, z. B. „U13 und Einzeltraining“. */
+    @Column(length = 120)
+    public String coaching;
+
+    /** Freier Text über sich selbst. */
+    @Column(length = 500)
+    public String bio;
+
+    /** Zeitpunkt des letzten Profilbild-Uploads (Millisekunden); null = kein Bild. */
+    @Column(name = "avatar_version")
+    public Long avatarVersion;
+
+    /** Adresse des Profilbilds oder null. Die Version in der Adresse sorgt dafür, dass ein neues Bild sofort erscheint. */
+    public String avatarUrl() {
+        return avatarVersion == null ? null : "/api/coaches/" + id + "/avatar?v=" + avatarVersion;
+    }
 }
