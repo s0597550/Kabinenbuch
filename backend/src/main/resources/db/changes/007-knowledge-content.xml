@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Startinhalte für den Bereich „DFB-Wissen“: eigene Zusammenfassungen mit Link zur offiziellen Quelle.
+  Wird genau einmal eingespielt; danach pflegen Admins die Inhalte in der Anwendung.
+-->
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="007-seed-training-dialogs" author="gruppe13">
+        <insert tableName="training_dialog">
+            <column name="number" valueNumeric="1"/>
+            <column name="title" value="Vom Bolzplatz ins Training"/>
+            <column name="held_on" valueDate="2022-05-09"/>
+            <column name="summary" value="Der erste bundesweite Trainingsdialog: Die positiven Seiten des freien Spielens auf dem Bolzplatz sollen ins Vereinstraining übertragen werden. An allen DFB-Stützpunkten zeigten die Stützpunkttrainer zeitgleich eine Demo-Einheit mit anschließender Nachbesprechung."/>
+            <column name="key_points" value="Vom Straßenfußball für das Vereinstraining lernen&#10;Die Vorteile des freien Spielens nutzen&#10;Demo-Einheit mit Stützpunkt-Talenten, danach Austausch mit den Vereinstrainern&#10;Begleitende Online-Broschüre mit allen Trainingsformen"/>
+            <column name="topic" value="SPIELFORM"/>
+            <column name="audience" value="Kinder- und Jugendtrainer"/>
+            <column name="source_url" value="https://assets.dfb.de/uploads/000/282/721/original_DFB_TRAININGSDIALOG_1.pdf"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+        </insert>
+        <insert tableName="training_dialog">
+            <column name="number" valueNumeric="2"/>
+            <column name="title" value="Bolzplatzmentalität fördern"/>
+            <column name="held_on" valueDate="2022-10-10"/>
+            <column name="summary" value="Baut auf den Rückmeldungen der Vereine zum ersten Dialog auf: Aus den Prinzipien des Bolzplatzes werden konkrete Trainingsformen im 4-gegen-4 und 6-gegen-6 sowie Torschusswettbewerbe abgeleitet."/>
+            <column name="key_points" value="Vier Themenbereiche: Spiele-Mix, Event, Action pur, Wettbewerb pur&#10;Trainingsformen im 4-gegen-4 und 6-gegen-6&#10;Torschusswettbewerbe&#10;Ideen der Vereinstrainer aus Trainingsdialog 1 eingearbeitet"/>
+            <column name="topic" value="SPIELFORM"/>
+            <column name="audience" value="Kinder- und Jugendtrainer"/>
+            <column name="source_url" value="https://assets.dfb.de/uploads/000/282/720/original_DFB_TRAININGSDIALOG_2.pdf"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+        </insert>
+        <insert tableName="training_dialog">
+            <column name="number" valueNumeric="3"/>
+            <column name="title" value="Geschwitzt – gelacht – gelernt: Vom Stadion aufs Kleinfeld mit 4-gegen-4-Variationen"/>
+            <column name="held_on" valueDate="2023-05-08"/>
+            <column name="summary" value="Im Mittelpunkt steht das 4-gegen-4. Gezeigt wird, wie man mit Steuerungsmitteln (Regeln, Feldgröße, Tore) im selben Grundspiel ganz unterschiedliche Schwerpunkte trainiert. Die Formen wurden mit DFB-U-Trainern entwickelt."/>
+            <column name="key_points" value="Kleinfeld statt Großfeld: 4-gegen-4 als Grundform&#10;Steuerungsmittel verändern den Schwerpunkt&#10;Intensität, Spaß und Lernen in einer Einheit&#10;Motto: Spielen lassen bedeutet wachsen lassen"/>
+            <column name="topic" value="SPIELFORM"/>
+            <column name="audience" value="Kinder- und Jugendtrainer"/>
+            <column name="source_url" value="https://assets.dfb.de/uploads/000/283/198/original_DFB_TRAININGSDIALOG_3.pdf"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+        </insert>
+        <insert tableName="training_dialog">
+            <column name="number" valueNumeric="4"/>
+            <column name="title" value="Geschwitzt – gelacht – gelernt: Vom Stadion aufs Kleinfeld mit 3-gegen-3-Variationen"/>
+            <column name="held_on" valueDate="2023-09-25"/>
+            <column name="summary" value="Fortsetzung von Dialog 3 mit noch kleineren Gruppen: Wie lassen sich 3-gegen-3-Variationen sinnvoll ins Vereinstraining einbauen? Kleine Spielformen werden als Basis jedes Trainings vorgestellt."/>
+            <column name="key_points" value="3-gegen-3 als Grundform&#10;Spiele auf zwei Tore in vielen Varianten&#10;Kleine Spielformen als Basis jedes Trainings&#10;Ziel: die individuelle Qualität bestmöglich entwickeln"/>
+            <column name="topic" value="SPIELFORM"/>
+            <column name="audience" value="Kinder- und Jugendtrainer"/>
+            <column name="source_url" value="https://assets.dfb.de/uploads/000/290/661/original_DFB_TRAININGSDIALOG.pdf"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+        </insert>
+        <insert tableName="training_dialog">
+            <column name="number" valueNumeric="5"/>
+            <column name="title" value="Für alles gewappnet – Spielen auf mehreren Feldern"/>
+            <column name="held_on" valueDate="2024-05-06"/>
+            <column name="summary" value="Drei Felder laufen gleichzeitig, alle mit demselben Schwerpunkt: Überzahlsituationen schaffen und lösen. Die Spieler wechseln nach jedem Durchgang das Feld. Dazu kommt ein Technikblock, unter anderem mit einem Passdreieck."/>
+            <column name="key_points" value="Feld 1: 4-gegen-4 mit den Torhütern als Überzahlspieler&#10;Feld 2: 3-gegen-3 plus ein neutraler Spieler in der Zone&#10;Feld 3: 2-gegen-2 plus ein neutraler Spieler, Tore nur aus der Angriffszone&#10;Belastung: 5 × 4 Minuten, 2 Minuten Pause, danach Feldwechsel&#10;Technikblock zwischen zwei Spielblöcken"/>
+            <column name="topic" value="SPIELFORM"/>
+            <column name="audience" value="Kinder- und Jugendtrainer"/>
+            <column name="source_url" value="https://www.dfb.de/news/detail/fuenfter-bundesweiter-dfb-trainingsdialog-260933/"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+        </insert>
+        <insert tableName="training_dialog">
+            <column name="number" valueNumeric="6"/>
+            <column name="title" value="Spiele auf 1 Tor"/>
+            <column name="period" value="Herbst 2024"/>
+            <column name="summary" value="Für Trainingsbedingungen mit wenig Material, wenig Platz und nur einem Torwart: Gezeigt werden abwechslungsreiche Spielformen auf ein einziges Tor, eine torhüterorientierte Ballschule und zwei Muster-Trainingseinheiten."/>
+            <column name="key_points" value="Spannende Spielformen mit nur einem Tor und einem Torwart&#10;Auch bei begrenztem Platz und wenig Material&#10;Torhüterorientierte Ballschule&#10;Zwei komplette Muster-Trainingseinheiten"/>
+            <column name="topic" value="SPIELFORM"/>
+            <column name="audience" value="Kinder- und Jugendtrainer"/>
+            <column name="source_url" value="https://assets.dfb.de/uploads/000/309/857/original_dfb_ak_Trainingsdialog_6.pdf"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+        </insert>
+        <insert tableName="training_dialog">
+            <column name="number" valueNumeric="7"/>
+            <column name="title" value="Linien überspielen &amp; Linien verteidigen"/>
+            <column name="held_on" valueDate="2025-05-05"/>
+            <column name="summary" value="Grundprinzipien des modernen Fußballs, die schon im Jugendbereich gelegt werden: Mit Ball gegnerische Linien überspielen, ohne Ball die eigenen Linien schützen. Viele parallele Felder sorgen für viele Aktionen und Erfolgserlebnisse."/>
+            <column name="key_points" value="Die Trainingsform sprechen lassen&#10;Viele Felder = viele Erfolgserlebnisse&#10;Persönliche Duelle suchen&#10;Jeder Weg zählt – auch ohne Ball&#10;Ganzheitliche Ausbildung mit vielen Toren"/>
+            <column name="topic" value="SPIELAUFBAU"/>
+            <column name="audience" value="Kinder- und Jugendtrainer"/>
+            <column name="source_url" value="https://assets.dfb.de/uploads/000/319/689/original_DFB_TRAININGSDIALOG_07.pdf"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+        </insert>
+        <insert tableName="training_dialog">
+            <column name="number" valueNumeric="8"/>
+            <column name="title" value="Gemeinsam zum Torerfolg"/>
+            <column name="period" value="Herbst 2025"/>
+            <column name="summary" value="Die Technik Passspiel steht im Fokus – eingebettet in eine ganzheitliche Ausbildung. Zuerst wird geübt, danach wird das Gelernte in Spielblöcken mit Raum-, Zeit- und Gegnerdruck angewendet, damit Spieler schnell gute Entscheidungen treffen."/>
+            <column name="key_points" value="Passspiel als technischer Schwerpunkt&#10;Geübtes direkt im Spiel anwenden&#10;Raum-, Zeit- und Gegnerdruck fördern die Entscheidungsfindung&#10;Verbindung zur Trainingsphilosophie Deutschland"/>
+            <column name="topic" value="PASSSPIEL"/>
+            <column name="audience" value="Kinder- und Jugendtrainer"/>
+            <column name="source_url" value="https://assets.dfb.de/uploads/000/327/969/original_DFB_TRAININGSDIALOG-8.pdf"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+        </insert>
+        <insert tableName="training_dialog">
+            <column name="number" valueNumeric="9"/>
+            <column name="title" value="Spielbeschleuniger"/>
+            <column name="held_on" valueDate="2026-05-04"/>
+            <column name="summary" value="Trainingsformen, die das Spiel schneller machen. In Theorie und vor allem in der Praxis geht es um Passen, Dribbeln, Ballkontrolle und das Spiel ohne Ball. In Berlin fand der Dialog an sieben DFB-Stützpunkten statt."/>
+            <column name="key_points" value="Das Spiel schneller machen&#10;Passen und Dribbeln&#10;Ballkontrolle&#10;Spielen ohne Ball&#10;C-Lizenz: vier Lerneinheiten zur Verlängerung anrechenbar"/>
+            <column name="audience" value="Kinder- und Jugendtrainer"/>
+            <column name="source_url" value="https://www.berliner-fussball.de/en/mehr-als-fussball/news/view/dfb-trainingsdialog-zum-thema-spielbeschleuniger"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="007-seed-philosophy" author="gruppe13">
+        <insert tableName="philosophy_section">
+            <column name="position" valueNumeric="10"/>
+            <column name="title" value="Was ist die Trainingsphilosophie Deutschland?"/>
+            <column name="body" value="Im September 2023 hat Hannes Wolf, DFB-Direktor für Nachwuchs, Training und Entwicklung, zusammen mit einem Kompetenzteam die „Trainingsphilosophie Deutschland“ (TPD) vorgestellt. Kern ist der Einsatz kleiner Spielformen – unabhängig von Alter und Leistungsniveau, vom Kinderfußball bis zum Leistungszentrum. Sie richtet sich an alle Trainerinnen und Trainer."/>
+            <column name="source_url" value="https://www.dfb.de/mehr-fussball/dfb-akademie/trainingsphilosophie-deutschland"/>
+        </insert>
+        <insert tableName="philosophy_section">
+            <column name="position" valueNumeric="20"/>
+            <column name="title" value="Drei Qualitätsmerkmale: Freude, Intensität, Wiederholung"/>
+            <column name="body" value="Freude: Alle Kinder machen begeistert mit und haben in jeder Spiel- und Trainingsform viele Ballkontakte.&#10;Intensität: Die Netto-Spielzeit ist hoch, Stehzeiten werden vermieden, die Intensität wird schrittweise gesteigert.&#10;Wiederholung: Viele Aktionen – Kinder werden in dem besser, was sie regelmäßig tun."/>
+            <column name="source_url" value="https://www.dfb.de/mehr-fussball/dfb-akademie/trainingsphilosophie-deutschland"/>
+        </insert>
+        <insert tableName="philosophy_section">
+            <column name="position" valueNumeric="30"/>
+            <column name="title" value="Kleine Spielformen auf mehreren Feldern"/>
+            <column name="body" value="Gespielt wird in kleinen Gruppen auf mehreren kleinen Feldern gleichzeitig, zum Beispiel 2-gegen-2 und 3-gegen-3 auf Tore. So hat jeder Spieler viele Ballaktionen, Torschüsse und Zweikämpfe. Der DFB beschreibt das Spielen auf Tore in kleinen Gruppen als Grundlage jedes guten Nachwuchstrainings."/>
+            <column name="source_url" value="https://www.dfb.de/mehr-fussball/dfb-akademie/trainingsphilosophie-deutschland"/>
+        </insert>
+        <insert tableName="philosophy_section">
+            <column name="position" valueNumeric="40"/>
+            <column name="title" value="Wie viel Spielzeit pro Woche?"/>
+            <column name="body" value="Richtwert für die Netto-Spielzeit in kleinen Spielformen pro Spieler und Woche:&#10;bis einschließlich U16: mindestens 48 Minuten&#10;ab U17: mindestens 32 Minuten"/>
+            <column name="source_url" value="https://www.dfb.de/mehr-fussball/dfb-akademie/trainingsphilosophie-deutschland"/>
+        </insert>
+        <insert tableName="philosophy_section">
+            <column name="position" valueNumeric="50"/>
+            <column name="title" value="Aufbau einer Trainingseinheit"/>
+            <column name="body" value="Die TPD empfiehlt einen einfachen Ablauf: Aktivierung/Erwärmung (ca. 15 Minuten) – Spielen (ca. 30 Minuten) – Zwischenblock, z. B. Technik (ca. 15 Minuten) – Spielen (ca. 30 Minuten). Jede Nachwuchsmannschaft sollte mindestens zweimal pro Woche nach diesem Muster trainieren."/>
+            <column name="source_url" value="https://www.bdfl.de/images/Sonstiges/TPD.pdf"/>
+        </insert>
+        <insert tableName="philosophy_section">
+            <column name="position" valueNumeric="60"/>
+            <column name="title" value="Die Rolle des Trainers"/>
+            <column name="body" value="Die Kinder sollen mehr spielen, die Erwachsenen weniger reden. Der Trainer gestaltet die Spielform so, dass sie selbst die Lernaufgabe stellt – „die Trainingsform sprechen lassen“, wie es in Trainingsdialog 7 heißt."/>
+            <column name="source_url" value="https://www.dfb.de/schule-des-kleinfeldfussballs"/>
+        </insert>
+        <insert tableName="philosophy_section">
+            <column name="position" valueNumeric="70"/>
+            <column name="title" value="Neue Spielformen im Kinderfußball (U6–U11)"/>
+            <column name="body" value="Seit der Saison 2024/2025 sind die neuen Spielformen im Kinderfußball bundesweit verbindlich. Statt des alten 7-gegen-7 wird in kleinen Teams gespielt:&#10;G-Jugend: 2-gegen-2 oder 3-gegen-3 auf vier Minitore&#10;F-Jugend: 3-gegen-3, alternativ 4-gegen-4 oder 5-gegen-5&#10;E-Jugend: 5-gegen-5, alternativ 7-gegen-7&#10;Ziel ist ein kindgerechter Fußball mit viel Spaß, vielen Ballkontakten und vielen Toren für alle."/>
+            <column name="source_url" value="https://www.dfb.de/mehr-fussball/kinderfussball-irrtuemer"/>
+        </insert>
+        <insert tableName="philosophy_section">
+            <column name="position" valueNumeric="80"/>
+            <column name="title" value="Vom Bolzplatz lernen"/>
+            <column name="body" value="Auf dem Bolzplatz spielen Kinder ohne lange Pausen, in wechselnden Teams und mit echtem Wettbewerb. Die ersten Trainingsdialoge haben diese Prinzipien ins Vereinstraining übertragen: viel freies Spielen, ein bunter Spiele-Mix, viele Aktionen und Wettbewerbe."/>
+            <column name="source_url" value="https://assets.dfb.de/uploads/000/282/720/original_DFB_TRAININGSDIALOG_2.pdf"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

@@ -66,6 +66,18 @@ public class SearchService {
         return new CommunityStats(((Number) row[0]).longValue(), ((Number) row[1]).longValue());
     }
 
+    /** Anzahl öffentlicher Übungen je Trainingsdialog (für die Übersicht „DFB-Wissen“). */
+    public Map<Long, Long> publicCountByTrainingDialog() {
+        Map<Long, Long> counts = new HashMap<>();
+        em.createQuery("select e.trainingDialogId, count(e) from Exercise e join e.folder f"
+                        + " where e.trainingDialogId is not null and (e.visibility = :public or f.visibility = :public)"
+                        + " group by e.trainingDialogId", Object[].class)
+                .setParameter("public", Visibility.PUBLIC)
+                .getResultList()
+                .forEach(row -> counts.put((Long) row[0], ((Number) row[1]).longValue()));
+        return counts;
+    }
+
     private static String buildWhere(DiscoverFilter filter, Map<String, Object> params) {
         List<String> conditions = new ArrayList<>();
         conditions.add("(e.visibility = :public or f.visibility = :public)");
@@ -78,6 +90,10 @@ public class SearchService {
         if (filter.ownerId() != null) {
             conditions.add("e.owner.id = :ownerId");
             params.put("ownerId", filter.ownerId());
+        }
+        if (filter.trainingDialogId() != null) {
+            conditions.add("e.trainingDialogId = :dialogId");
+            params.put("dialogId", filter.trainingDialogId());
         }
         if (filter.topic() != null) {
             conditions.add("e.topic = :topic");

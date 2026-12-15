@@ -25,6 +25,7 @@ import java.time.OffsetDateTime;
 public class AppUser extends PanacheEntityBase {
 
     public static final String ROLE_USER = "user";
+    public static final String ROLE_ADMIN = "admin";
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -65,6 +66,10 @@ public class AppUser extends PanacheEntityBase {
     public Long avatarVersion;
 
     /** Adresse des Profilbilds oder null. Die Version in der Adresse sorgt dafür, dass ein neues Bild sofort erscheint. */
+    public boolean isAdmin() {
+        return ROLE_ADMIN.equals(role);
+    }
+
     public String avatarUrl() {
         return avatarVersion == null ? null : "/api/coaches/" + id + "/avatar?v=" + avatarVersion;
     }

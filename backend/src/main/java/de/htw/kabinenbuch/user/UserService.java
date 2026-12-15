@@ -16,6 +16,9 @@ public class UserService {
     @Inject
     UserRepository users;
 
+    @Inject
+    AdminPolicy adminPolicy;
+
     /**
      * Legt einen neuen Nutzer an. Das Passwort wird nur als BCrypt-Hash gespeichert.
      *
@@ -31,7 +34,7 @@ public class UserService {
         user.username = username;
         user.displayName = request.displayName().trim();
         user.passwordHash = BcryptUtil.bcryptHash(request.password());
-        user.role = AppUser.ROLE_USER;
+        user.role = adminPolicy.roleFor(username);
         users.persist(user);
         return user;
     }

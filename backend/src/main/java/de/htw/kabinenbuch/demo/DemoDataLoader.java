@@ -13,6 +13,7 @@ import de.htw.kabinenbuch.library.Material;
 import de.htw.kabinenbuch.library.MaterialType;
 import de.htw.kabinenbuch.library.Topic;
 import de.htw.kabinenbuch.library.Variant;
+import de.htw.kabinenbuch.user.AdminPolicy;
 import de.htw.kabinenbuch.user.AppUser;
 import de.htw.kabinenbuch.user.UserRepository;
 import de.htw.kabinenbuch.visibility.Visibility;
@@ -51,6 +52,9 @@ public class DemoDataLoader {
 
     @Inject
     DiagramValidator diagrams;
+
+    @Inject
+    AdminPolicy adminPolicy;
 
     void onStart(@Observes StartupEvent event) {
         if (enabled && load()) {
@@ -203,7 +207,7 @@ public class DemoDataLoader {
         u.username = username;
         u.displayName = displayName;
         u.passwordHash = BcryptUtil.bcryptHash(DEMO_PASSWORD);
-        u.role = AppUser.ROLE_USER;
+        u.role = adminPolicy.roleFor(username);
         users.persist(u);
         return u;
     }

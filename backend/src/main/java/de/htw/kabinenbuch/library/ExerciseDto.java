@@ -31,6 +31,7 @@ public record ExerciseDto(
         List<VariantDto> variants,
         List<MediaLinkDto> mediaLinks,
         DiagramDto diagram,
+        DialogRef trainingDialog,
         Long ownerId,
         String ownerName,
         String ownerAvatarUrl,
@@ -50,9 +51,10 @@ public record ExerciseDto(
      * @param myRating       eigene Bewertung des Nutzers oder null
      * @param basedOnVisible darf der Nutzer das Original sehen? Nur dann werden Titel und Autor genannt.
      * @param diagram        bereits eingelesene Spielfeldskizze oder null
+     * @param dialog         zugeordneter Trainingsdialog oder null
      */
     public static ExerciseDto from(Exercise e, AppUser viewer, Integer myRating, boolean basedOnVisible,
-                                   DiagramDto diagram) {
+                                   DiagramDto diagram, DialogRef dialog) {
         boolean own = viewer != null && Objects.equals(viewer.id, e.owner.id);
         boolean showBasedOn = e.basedOn != null && basedOnVisible;
         return new ExerciseDto(
@@ -72,6 +74,7 @@ public record ExerciseDto(
                 e.variants.stream().map(VariantDto::from).toList(),
                 e.mediaLinks.stream().map(MediaLinkDto::from).toList(),
                 diagram,
+                dialog,
                 e.owner.id,
                 e.owner.displayName,
                 e.owner.avatarUrl(),

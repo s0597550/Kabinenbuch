@@ -62,7 +62,10 @@ public record ExerciseRequest(
 
         /** Spielfeldskizze aus dem Übungsersteller; null = keine Skizze. */
         @Valid
-        DiagramDto diagram
+        DiagramDto diagram,
+
+        /** Optional: passender DFB-Trainingsdialog; null = keiner. */
+        Long trainingDialogId
 ) {
 
     @JsonIgnore

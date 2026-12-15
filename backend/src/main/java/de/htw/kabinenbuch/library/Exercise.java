@@ -79,6 +79,10 @@ public class Exercise extends PanacheEntityBase {
     @Column(name = "diagram_json", columnDefinition = "TEXT")
     public String diagramJson;
 
+    /** Optional: DFB-Trainingsdialog, zu dem die Übung passt (nur die ID – lose Kopplung zur Komponente „DFB-Wissen“). */
+    @Column(name = "training_dialog_id")
+    public Long trainingDialogId;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "based_on_id")
     public Exercise basedOn;

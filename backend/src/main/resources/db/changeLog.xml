@@ -15,5 +15,7 @@
     <include file="db/changes/003-media-links.xml"/>
     <include file="db/changes/004-ratings-copies.xml"/>
     <include file="db/changes/005-profile.xml"/>
+    <include file="db/changes/006-knowledge.xml"/>
+    <include file="db/changes/007-knowledge-content.xml"/>
 
 </databaseChangeLog>

@@ -32,6 +32,8 @@ services:
       SESSION_KEY: lokal-nur-fuer-entwicklung-kabinenbuch-2026
       # Beispiel-Trainer und -Übungen für die Präsentation (Anmeldung: demo / demo1234)
       DEMO_DATA: "true"
+      # Admins für den Bereich „DFB-Wissen“: Benutzernamen, durch Komma getrennt (z. B. "demo,batu,alex")
+      ADMIN_USERS: "demo"
     depends_on:
       db:
         condition: service_healthy

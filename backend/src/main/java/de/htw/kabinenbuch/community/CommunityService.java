@@ -87,6 +87,7 @@ public class CommunityService {
         copy.fieldSize = original.fieldSize;
         copy.durationMinutes = original.durationMinutes;
         copy.diagramJson = original.diagramJson;
+        copy.trainingDialogId = original.trainingDialogId;
         original.materials.forEach(m -> copy.materials.add(new Material(m.type, m.quantity)));
         original.variants.forEach(v -> copy.variants.add(
                 new Variant(v.minPlayers, v.maxPlayers, v.fieldSize, v.description)));
