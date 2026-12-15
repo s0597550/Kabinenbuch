@@ -158,11 +158,12 @@ async function search() {
 
 <style scoped>
 .intro h1 {
-  font-size: 1.7rem;
+  font-size: clamp(2.1rem, 5vw, 2.9rem);
   margin: 1.5rem 0 0.4rem;
 }
 .intro h1 i {
-  color: #f59e0b;
+  color: var(--kb-accent-text);
+  font-size: 0.8em;
 }
 .intro p {
   margin: 0 0 1rem;

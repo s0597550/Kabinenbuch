@@ -219,7 +219,7 @@ function askDelete() {
   margin: 0.75rem 0 1.25rem;
 }
 h1 {
-  font-size: 1.7rem;
+  font-size: clamp(2.1rem, 5vw, 2.9rem);
   margin: 0 0 0.5rem;
 }
 .owner {

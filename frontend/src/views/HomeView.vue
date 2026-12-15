@@ -75,19 +75,35 @@ onMounted(() => search(true))
 
 <template>
   <section class="hero">
-    <h1>Übungen sammeln, teilen und spontan anpassen.</h1>
-    <p>Entdecke Übungen anderer Trainerinnen und Trainer – oder sammle deine eigenen im Kabinenbuch.</p>
-    <div class="hero-actions">
-      <Button v-if="!auth.isLoggedIn" as="router-link" to="/registrieren" label="Kostenlos registrieren" icon="pi pi-user-plus" />
-      <template v-else>
-        <Button as="router-link" to="/planb" label="Plan B finden" icon="pi pi-bolt" class="planb-cta" />
-        <Button as="router-link" to="/ordner" label="Meine Ordner" icon="pi pi-folder" variant="outlined" />
-      </template>
+    <div class="hero-text">
+      <p class="kicker">Für Fußballtrainerinnen und -trainer</p>
+      <h1>Übungen sammeln<span class="lime">.</span><br>Teilen<span class="lime">.</span><br>Spontan anpassen<span class="lime">.</span></h1>
+      <p class="lead">Dein digitales Kabinenbuch: eigene Übungen mit Spielfeldskizze, Varianten und Videos – und Plan B, wenn am Platz alles anders kommt.</p>
+      <div class="hero-actions">
+        <Button v-if="!auth.isLoggedIn" as="router-link" to="/registrieren" label="Kostenlos starten" icon="pi pi-arrow-right" icon-pos="right" size="large" />
+        <template v-else>
+          <Button as="router-link" to="/planb" label="Plan B finden" icon="pi pi-bolt" size="large" />
+          <Button as="router-link" to="/ordner" label="Meine Ordner" icon="pi pi-folder" size="large" variant="outlined" class="ghost" />
+        </template>
+      </div>
     </div>
+    <svg class="hero-art" viewBox="0 0 200 180" aria-hidden="true">
+      <g stroke="#C6F432" stroke-width="4" stroke-linecap="round">
+        <line x1="40" y1="150" x2="100" y2="34" />
+        <line x1="100" y1="34" x2="160" y2="150" />
+        <line x1="140" y1="150" x2="70" y2="150" stroke-dasharray="9 9" />
+      </g>
+      <polygon points="56,150 72,140 72,160" fill="#C6F432" />
+      <g fill="#C6F432">
+        <circle cx="100" cy="30" r="15" />
+        <circle cx="160" cy="150" r="15" />
+        <circle cx="40" cy="150" r="15" />
+      </g>
+    </svg>
   </section>
 
   <section class="discover">
-    <h2>Öffentliche Übungen</h2>
+    <h2 class="display section-title">Öffentliche Übungen</h2>
 
     <div class="filters" role="search">
       <span class="search">
@@ -136,32 +152,71 @@ onMounted(() => search(true))
 
 <style scoped>
 .hero {
-  padding: 2rem 0 1rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 1.25rem;
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  background: var(--kb-ink);
+  border-radius: 24px;
+  color: #fff;
+  overflow: hidden;
+}
+.hero-text {
+  position: relative;
+  z-index: 1;
+  max-width: 38rem;
+}
+.kicker {
+  margin: 0 0 0.9rem;
+  color: var(--kb-lime);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .hero h1 {
-  font-size: clamp(1.6rem, 4vw, 2.3rem);
-  line-height: 1.2;
-  margin: 0 0 0.6rem;
-}
-.hero p {
-  color: var(--p-text-muted-color);
   margin: 0 0 1rem;
-  max-width: 42rem;
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  color: #fff;
+  line-height: 0.95;
+}
+.lime {
+  color: var(--kb-lime);
+}
+.lead {
+  margin: 0 0 1.6rem;
+  color: #d4d4d8;
+  font-size: 1.05rem;
+  line-height: 1.55;
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
 }
-.planb-cta {
-  background: #f59e0b;
-  border-color: #f59e0b;
-  color: #1c1917;
+.hero-actions :deep(.ghost) {
+  color: #fff !important;
+  border-color: rgb(255 255 255 / 0.35) !important;
 }
-.discover h2 {
-  font-size: 1.3rem;
-  margin: 1.5rem 0 0.75rem;
+.hero-art {
+  width: min(32%, 16rem);
+  flex-shrink: 0;
+}
+@media (max-width: 720px) {
+  .hero-art {
+    position: absolute;
+    right: -1.5rem;
+    bottom: -1rem;
+    width: 9rem;
+    opacity: 0.25;
+  }
+}
+.section-title {
+  font-size: 2rem;
+  margin: 2.25rem 0 1rem;
 }
 .filters {
   display: flex;

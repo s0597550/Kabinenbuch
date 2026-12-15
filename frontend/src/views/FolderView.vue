@@ -128,7 +128,7 @@ onMounted(async () => {
   margin: 0.75rem 0 1.25rem;
 }
 h1 {
-  font-size: 1.6rem;
+  font-size: clamp(2.1rem, 5vw, 2.9rem);
   margin: 0;
 }
 h1 i {

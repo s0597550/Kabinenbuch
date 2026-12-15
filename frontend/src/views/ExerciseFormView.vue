@@ -302,7 +302,7 @@ async function submit() {
 
 <style scoped>
 h1 {
-  font-size: 1.6rem;
+  font-size: clamp(2.1rem, 5vw, 2.9rem);
   margin: 1.5rem 0 1rem;
 }
 .errors ul {

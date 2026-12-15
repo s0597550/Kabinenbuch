@@ -4,6 +4,7 @@ import Button from 'primevue/button'
 import Toast from 'primevue/toast'
 import ConfirmDialog from 'primevue/confirmdialog'
 import BackendStatus from './components/BackendStatus.vue'
+import AppLogo from './components/AppLogo.vue'
 import { useAuthStore } from './stores/auth'
 
 const auth = useAuthStore()
@@ -17,9 +18,9 @@ async function logout() {
 
 <template>
   <header class="topbar">
-    <RouterLink to="/" class="brand">
-      <img src="/favicon.svg" alt="" width="28" height="28">
-      <span>Kabinenbuch</span>
+    <RouterLink to="/" class="brand" aria-label="Kabinenbuch – Startseite">
+      <AppLogo :size="34" tone="light" class="logo-full" />
+      <AppLogo :size="34" icon-only class="logo-icon" />
     </RouterLink>
 
     <nav class="nav">
@@ -59,7 +60,7 @@ async function logout() {
   </main>
 
   <footer class="footer">
-    <span>Kabinenbuch · KBE-Projekt Gruppe 13 · HTW Berlin</span>
+    <span class="footer-brand"><AppLogo :size="20" icon-only /> Kabinenbuch · KBE-Projekt Gruppe 13 · HTW Berlin</span>
     <BackendStatus />
   </footer>
 
@@ -75,50 +76,65 @@ async function logout() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.6rem 1rem;
-  background: var(--p-primary-700);
+  gap: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  background: var(--kb-ink);
   color: #fff;
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  color: inherit;
   text-decoration: none;
-  font-weight: 700;
-  font-size: 1.15rem;
-  white-space: nowrap;
+}
+.logo-icon {
+  display: none;
 }
 .nav {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.35rem;
 }
 .nav-link,
 .user {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  color: #fff;
+  gap: 0.4rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  color: #e4e4e7;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.nav-link:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
 }
 .nav-link.router-link-active {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
 }
-.nav-planb i {
-  color: #fcd34d;
+.user {
+  color: #a1a1aa;
+  font-weight: 500;
+}
+.nav-planb {
+  color: var(--kb-lime);
+}
+.nav-planb.router-link-active {
+  background: var(--kb-lime);
+  color: var(--kb-ink);
 }
 .nav-cta {
-  background: #fff;
-  color: var(--p-primary-700);
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
+  background: var(--kb-lime);
+  color: var(--kb-ink);
+}
+.nav-cta:hover {
+  background: #d3f65c;
+  color: var(--kb-ink);
 }
 .nav-button {
-  color: #fff !important;
+  color: #e4e4e7 !important;
 }
 .footer {
   display: flex;
@@ -129,15 +145,29 @@ async function logout() {
   max-width: 72rem;
   margin: 0 auto;
   padding: 1.5rem 1rem 2rem;
-  border-top: 1px solid var(--p-surface-200);
+  border-top: 1px solid var(--kb-border);
   font-size: 0.82rem;
-  color: var(--p-text-muted-color);
+  color: #71717a;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 .footer :deep(.p-tag) {
   font-size: 0.75rem;
 }
-/* Auf dem Handy nur Symbole statt Text, damit alles in eine Zeile passt */
-@media (max-width: 600px) {
+/* Auf dem Handy: nur das Logo-Icon und Symbole statt Text, damit alles in eine Zeile passt */
+@media (max-width: 640px) {
+  .topbar {
+    padding: 0.55rem 0.75rem;
+  }
+  .logo-full {
+    display: none;
+  }
+  .logo-icon {
+    display: inline-flex;
+  }
   .label {
     display: none;
   }

@@ -4,12 +4,43 @@
   box-sizing: border-box;
 }
 
+:root {
+  /* Markenfarben */
+  --kb-ink: #0a0a0a;
+  --kb-lime: #c6f432;
+  --kb-lime-soft: #f2fcd2;
+  /* Lime ist auf Weiß nicht lesbar – für Text-Akzente das dunkle Oliv nehmen */
+  --kb-accent-text: #557008;
+  --kb-surface: #f4f4f1;
+  --kb-card: #ffffff;
+  --kb-border: #e4e4df;
+  --kb-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --kb-radius: 16px;
+}
+
 html,
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background: var(--p-surface-50);
-  color: var(--p-text-color);
+  font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--kb-surface);
+  color: #18181b;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Seitenüberschriften im Stil des Logos: schräg, kantig, groß */
+h1,
+.display {
+  font-family: var(--kb-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--kb-ink);
+}
+
+a {
+  color: var(--kb-accent-text);
 }
 
 .container {
@@ -22,4 +53,23 @@ body {
 /* Buttons, die als Link gerendert werden (as="router-link"), nicht unterstreichen */
 a.p-button {
   text-decoration: none;
+}
+
+/* Einheitliche Karten-Optik */
+.p-card {
+  border-radius: var(--kb-radius);
+  box-shadow: none;
+  border: 1px solid var(--kb-border);
+}
+
+/* Lime ist als Schrift auf Weiß nicht lesbar: Text- und Umriss-Buttons in der Hauptfarbe schwarz darstellen */
+.p-button.p-button-text:not(.p-button-secondary):not(.p-button-danger):not(.p-button-contrast):not(.p-button-success),
+.p-button.p-button-outlined:not(.p-button-secondary):not(.p-button-danger):not(.p-button-contrast):not(.p-button-success) {
+  color: var(--kb-ink);
+}
+.p-button.p-button-outlined:not(.p-button-secondary):not(.p-button-danger):not(.p-button-contrast):not(.p-button-success) {
+  border-color: #a1a1aa;
+}
+.p-button.p-button-outlined:not(.p-button-secondary):not(.p-button-danger):hover {
+  background: var(--kb-lime-soft);
 }

@@ -42,7 +42,6 @@ async function vote(value: 1 | -1) {
       :label="String(likes)"
       icon="pi pi-thumbs-up"
       :variant="mine === 1 ? undefined : 'outlined'"
-      severity="success"
       :disabled="busy"
       :aria-pressed="mine === 1"
       aria-label="Daumen hoch"
