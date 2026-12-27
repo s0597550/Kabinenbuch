@@ -12,8 +12,11 @@ Hüsnü Batuhan Zeybekoglu (s0597550) · Alexander Kroll (s0583048)
 Voraussetzung: **Docker Desktop** läuft.
 
 ```bash
-docker compose up -d --build
+./start.sh
 ```
+
+Das Skript startet Docker im Hintergrund (falls es noch nicht läuft), baut und startet die Anwendung und öffnet den Browser. Anhalten: `./stop.sh` (mit `./stop.sh --docker` wird auch Docker beendet).
+Ohne Skript geht es auch direkt mit `docker compose up -d --build`.
 
 Die Anwendung läuft danach **im Hintergrund** – das Terminal kann geschlossen werden.
 Solange Docker Desktop läuft, startet sie automatisch mit (auch nach einem Neustart des Laptops).
